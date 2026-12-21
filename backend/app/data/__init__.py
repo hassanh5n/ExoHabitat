@@ -5,7 +5,7 @@ from pydantic import TypeAdapter, model_validator
 
 from ..config import CATALOG_ITEMS, CURATED_WORLDS
 from ..schemas.mission import CropId, StructureId
-from ..schemas.world import AltitudeMode, Contract, Fraction, NonNegative, Positive, WorldConfig
+from ..schemas.world import AltitudeMode, Contract, Fraction, NonNegative, Positive, WorldConfig, WorldSummary
 
 
 class Structure(Contract):
@@ -67,3 +67,8 @@ if len(_worlds) != len(_presets):
 
 def get_world(world_id: str, altitude_mode: AltitudeMode = "SURFACE") -> WorldConfig:
     return _worlds[world_id, altitude_mode].model_copy(deep=True)
+
+
+def curated_worlds() -> list[WorldSummary]:
+    return [WorldSummary(**w.model_dump(include=set(WorldSummary.model_fields)))
+            for w in _presets if w.active_altitude_mode == "SURFACE"]

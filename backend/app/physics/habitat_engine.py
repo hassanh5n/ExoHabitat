@@ -4,7 +4,7 @@ from math import isfinite, log1p
 from typing import Sequence
 
 from ..data import CATALOG
-from ..schemas.mission import ActionOutcome, StructureId, StructureOutcome, VisualState
+from ..schemas.mission import ActionOutcome, CropId, StructureId, StructureOutcome, VisualState
 from ..schemas.world import WorldConfig
 from .constants import (
     CONDUCTION_PRESSURE_ATM, COOLING_THRESHOLD_K, DOME, DOME_ATTENUATION,
@@ -164,11 +164,14 @@ def habitat_budget(world: WorldConfig, structures: Sequence[StructureId], *,
 
 def evaluate_structure(world: WorldConfig, item_id: StructureId,
                        current_structures: Sequence[StructureId] = (), *,
+                       current_crops: Sequence[CropId] = (),
                        ice_shelter_dose_msv_day: float | None = None) -> StructureOutcome:
     """Delta includes changes to thermal recovery and buffered solar output."""
     proposed = [*current_structures, item_id]
-    after = habitat_budget(world, proposed, ice_shelter_dose_msv_day=ice_shelter_dose_msv_day)
-    before = habitat_budget(world, current_structures,
+    light_kw = sum(CATALOG.crops[c].light_kw for c in current_crops)
+    after = habitat_budget(world, proposed, light_kw=light_kw,
+                           ice_shelter_dose_msv_day=ice_shelter_dose_msv_day)
+    before = habitat_budget(world, current_structures, light_kw=light_kw,
                             ice_shelter_dose_msv_day=ice_shelter_dose_msv_day
                             if "ice_drill" in current_structures and "pressurized_dome" in current_structures
                             else None)

@@ -2,9 +2,9 @@
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, JsonValue, model_validator
 
-from .world import AltitudeMode, Contract, Fraction, NonNegative, Percent, Text
+from .world import AltitudeMode, Contract, Fraction, NonNegative, Percent, Text, WorldPhysics
 
 Position = Annotated[list[float], Field(min_length=2, max_length=2)]
 StructureId = Literal["solar_array", "nuclear_rtg", "battery_bank", "pressurized_dome",
@@ -87,11 +87,6 @@ class MissionState(SessionRequest):
     resources: BaseTelemetry
 
 
-class ActionResponse(Contract):
-    state: MissionState
-    outcome: StructureOutcome | CropOutcome
-
-
 class ScoutRequest(Contract):
     world_id: Text
     rover_pos: Position
@@ -106,3 +101,31 @@ class ScoutPlan(Contract):
     path_waypoints: list[Position]
     total_distance_m: NonNegative
     estimated_battery_pct: Percent
+
+
+class WorldPhysicsSummary(WorldPhysics):
+    boiling_point_k: NonNegative | None
+
+
+class ToolTrace(Contract):
+    name: Text
+    arguments: dict[str, JsonValue]
+    result: StructureOutcome | CropOutcome | ScoutPlan | BaseTelemetry | WorldPhysicsSummary
+
+
+class AgentRequest(Contract):
+    session_id: Text
+    prompt: Text
+
+
+class AgentResponse(Contract):
+    state: MissionState
+    llm_mode: Literal["LLM_TOOL_CALL", "DETERMINISTIC_FALLBACK"] = "DETERMINISTIC_FALLBACK"
+    narration: Text | None = None
+    tool_calls: list[ToolTrace] = Field(default_factory=list)
+    guardrail_applied: bool = False
+    scout_plan: ScoutPlan | None = None
+
+
+class ActionResponse(AgentResponse):
+    outcome: StructureOutcome | CropOutcome

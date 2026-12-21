@@ -36,3 +36,10 @@ CREATE TABLE IF NOT EXISTS action_logs (
 );
 
 CREATE INDEX IF NOT EXISTS logs_by_session ON action_logs(session_id, id);
+
+-- Cache only validated tool arguments. Every replay runs the engines again.
+CREATE TABLE IF NOT EXISTS agent_plans (
+    cache_key TEXT PRIMARY KEY,
+    plan_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);

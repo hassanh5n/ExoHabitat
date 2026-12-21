@@ -93,8 +93,10 @@ def _assess(world: WorldConfig, structures: Sequence[StructureId], crop_id: Crop
 
 def evaluate_crop(world: WorldConfig, crop_id: CropId, current_structures: Sequence[StructureId] = (),
                   growing_method: GrowingMethod | None = None, *,
+                  current_crops: Sequence[CropId] = (),
                   ice_shelter_dose_msv_day: float | None = None) -> CropOutcome:
-    budget = habitat_budget(world, current_structures, light_kw=CATALOG.crops[crop_id].light_kw,
+    light_kw = sum(CATALOG.crops[c].light_kw for c in [*current_crops, crop_id])
+    budget = habitat_budget(world, current_structures, light_kw=light_kw,
                             ice_shelter_dose_msv_day=ice_shelter_dose_msv_day)
     return _assess(world, current_structures, crop_id, growing_method, budget)
 
