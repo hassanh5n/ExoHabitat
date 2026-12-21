@@ -108,8 +108,7 @@ def habitat_budget(world: WorldConfig, structures: Sequence[StructureId], *,
                    light_kw: float = 0, ice_shelter_dose_msv_day: float | None = None) -> Budget:
     """Evaluate the entire proposed configuration, independent of build order.
 
-    A subsurface dose is site data, not a fixed shelter efficiency. Only a drilled
-    site with an enclosed dome can use it. No reduction is assumed without data.
+    A supplied site dose takes precedence over the surface-ice burial model.
     """
     if not isfinite(light_kw) or light_kw < 0:
         raise ValueError("Invalid lighting demand")
@@ -128,9 +127,12 @@ def habitat_budget(world: WorldConfig, structures: Sequence[StructureId], *,
         if not 0 <= ice_shelter_dose_msv_day <= p.radiation_msv_day:
             raise ValueError("Invalid ice shelter dose")
         dose_msv_day = ice_shelter_dose_msv_day
+    elif p.water_source == "SURFACE_ICE" and domes and "ice_drill" in structures:
+        overburden_m, half_value_layer_m = 3.0, 0.2
+        dose_msv_day = p.radiation_msv_day * 0.5 ** (overburden_m / half_value_layer_m)
     if "LETHAL_JOVIAN_RADIATION" in p.surface_hazards and dose_msv_day > SAFE_DOSE_MSV_DAY:
         failure = _failure(VisualState.RADIATION_DAMAGED, "RADIATION_LETHAL",
-                           "Use an ICE_SHELTER with a verified safe dose and nuclear_rtg.",
+                           "Build an ICE_SHELTER with pressurized_dome, ice_drill and nuclear_rtg.",
                            f"{p.radiation_msv_day:g} mSv/day outside, {dose_msv_day:g} mSv/day effective.")
         return Budget(0, 0, 0, 0, dose_msv_day, False, failure)
 

@@ -303,15 +303,27 @@ def test_europa_requires_verified_ice_shelter():
     assert EUROPA.physics.radiation_msv_day == 5400
     for item in CATALOG.structures:
         assert not evaluate_structure(EUROPA, item).allowed
-    exposed = evaluate_crop(EUROPA, "dwarf_potato", BASE)
+    surface = [RTG, DOME, SHIELD]
+    exposed = evaluate_crop(EUROPA, "dwarf_potato", surface)
     assert exposed.visual_state == "RADIATION_DAMAGED" and exposed.failure_code == "RADIATION_LETHAL"
     assert "ICE_SHELTER" in exposed.required_fixes[0]
-    assert habitat_budget(EUROPA, BASE).radiation_msv_day == pytest.approx(810)
+    assert habitat_budget(EUROPA, surface).radiation_msv_day == pytest.approx(810)
     assert not evaluate_crop(EUROPA, "dwarf_potato", BASE, ice_shelter_dose_msv_day=.51).viable
     assert evaluate_crop(EUROPA, "dwarf_potato", BASE, ice_shelter_dose_msv_day=.5).viable
     assert not evaluate_structure(EUROPA, SOLAR, BASE, ice_shelter_dose_msv_day=.5).allowed
     with pytest.raises(ValueError):
         habitat_budget(EUROPA, [RTG, DOME], ice_shelter_dose_msv_day=.1)
+
+
+def test_surface_ice_burial_from_dome_and_drill():
+    assert habitat_budget(EUROPA, [RTG, DRILL]).radiation_msv_day == 5400
+    assert evaluate_structure(EUROPA, DRILL, [RTG, DOME]).allowed
+    for structures in ([RTG, DRILL, DOME], BASE):
+        telemetry = compute_base_telemetry(EUROPA, structures, ["spirulina_algae"])
+        assert telemetry.radiation_msv_day == pytest.approx(5400 / 2**15)
+        assert telemetry.viability_score == 100
+    assert evaluate_crop(EUROPA, "dwarf_potato", BASE).viable
+    assert habitat_budget(MARS, BASE).radiation_msv_day == pytest.approx(.67 * .15)
 
 
 @pytest.mark.parametrize("world_id,gravity_ms2", [("jupiter", 24.79), ("sun", 274)])
