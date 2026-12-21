@@ -1,0 +1,27 @@
+"""Game constants from docs/03. Transmission is dimensionless."""
+from ..data import CATALOG
+
+TRIPLE_PRESSURE_ATM = 0.00604
+TRIPLE_TEMP_K = 273.16
+NORMAL_BOILING_TEMP_K = 373.15
+GAS_CONSTANT_J_MOL_K = 8.314
+VAPORIZATION_J_MOL = 40650.0
+
+SOLAR_ARRAY = CATALOG.structures["solar_array"]
+DOME = CATALOG.structures["pressurized_dome"]
+TRANSMISSION = {
+    ("moon", "SURFACE"): 1.0, ("mars", "SURFACE"): 0.70,
+    ("titan", "SURFACE"): 0.02, ("europa", "SURFACE"): 1.0,
+    ("venus", "CLOUD_DECK"): 0.65, ("venus", "SURFACE"): 0.03,
+}
+LONG_NIGHT_DAY_HOURS = 48.0
+SOLAR_PENALTY_DAY_HOURS = 100.0
+MAX_PRESSURE_ATM = 15.0
+MAX_TEMP_K = 420.0
+CONDUCTION_PRESSURE_ATM = 0.01
+COOLING_THRESHOLD_K = 305.0
+INSULATION_W_M2_K = 0.18
+EMISSIVITY = 0.08
+STEFAN_BOLTZMANN_W_M2_K4 = 5.67e-8
+DOME_ATTENUATION = 0.35
+SAFE_DOSE_MSV_DAY = 0.5

@@ -1,0 +1,18 @@
+{
+  "structures": {
+    "solar_array": {"category": "Power", "power_model": "SOLAR", "area_m2": 40.0, "efficiency": 0.28},
+    "nuclear_rtg": {"category": "Power", "power_delta_kw": 12.0, "waste_heat_kw": 4.0},
+    "battery_bank": {"category": "Storage", "power_delta_kw": -0.2, "bridges_long_nights": true},
+    "pressurized_dome": {"category": "Habitat", "power_model": "THERMAL", "pressure_atm": 1.0, "temp_k": 294.0, "area_m2": 120.0},
+    "aerostat_platform": {"category": "Habitat", "power_delta_kw": -1.5, "ptfe_coating": true},
+    "ice_drill": {"category": "Water", "power_delta_kw": -2.5, "water_l_sol": 100.0, "sources": ["SUBSURFACE_ICE", "SURFACE_ICE"]},
+    "regolith_scrubber": {"category": "Soil", "power_delta_kw": -1.5, "radiation_attenuation": 0.85, "removes_perchlorates": true},
+    "hydroponic_bay": {"category": "Ag-Tech", "power_delta_kw": -3.0, "requires_dome": true, "bypasses_soil": true}
+  },
+  "crops": {
+    "dwarf_potato": {"min_temp_k": 283.0, "dome": "CONDITIONAL", "min_open_pressure_atm": 0.2, "soil": "NONTOXIC", "yield_kcal_sol": 2400},
+    "spirulina_algae": {"min_temp_k": 288.0, "dome": "REQUIRED", "soil": "NONE", "requires_power": true, "produces_o2": true, "yield_kcal_sol": 1800},
+    "dwarf_wheat": {"min_temp_k": 285.0, "dome": "REQUIRED", "soil": "TREATED", "light_kw": 2.0, "yield_kcal_sol": 2100},
+    "extremophile_lichen": {"min_temp_k": 253.0, "dome": "OPTIONAL", "soil": "NONE", "can_dormant": true, "yield_kcal_sol": 0}
+  }
+}

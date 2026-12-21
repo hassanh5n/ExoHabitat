@@ -1,0 +1,430 @@
+[
+  {
+    "world_id": "mars",
+    "display_name": "Mars (Jezero Crater)",
+    "body_class": "TERRESTRIAL_PLANET",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 3.721,
+      "surface_pressure_atm": 0.0063,
+      "temp_mean_k": 210,
+      "temp_min_k": 130,
+      "temp_max_k": 293,
+      "solar_flux_wm2": 586.2,
+      "day_length_hours": 24.62,
+      "radiation_msv_day": 0.67,
+      "atmosphere_composition": {
+        "CO2": 95.3,
+        "N2": 2.6,
+        "Ar": 1.9,
+        "O2": 0.17
+      },
+      "surface_hazards": [
+        "LOW_PRESSURE_EBULLISM",
+        "TOXIC_PERCHLORATES",
+        "DUST_STORMS",
+        "HIGH_RADIATION"
+      ],
+      "water_source": "SUBSURFACE_ICE",
+      "surface_traversable": true,
+      "estimated_fields": []
+    },
+    "visuals": {
+      "heightmap_id": "mars_jezero",
+      "terrain_seed": 4201,
+      "max_elevation_m": 28,
+      "ground_albedo_hex": "#A85632",
+      "ground_roughness": 0.92,
+      "sky_zenith_hex": "#3B2418",
+      "sky_horizon_hex": "#C87D55",
+      "fog_color_hex": "#B86E48",
+      "fog_density": 0.0045,
+      "sun_color_hex": "#FFE4C4",
+      "sun_intensity": 1.35,
+      "sun_angular_scale": 0.65,
+      "particle_effect": "DUST_WIND",
+      "skybox_body": "NONE"
+    }
+  },
+  {
+    "world_id": "moon",
+    "display_name": "The Moon (South Pole)",
+    "body_class": "MOON",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 1.62,
+      "surface_pressure_atm": 0,
+      "temp_mean_k": 220,
+      "temp_min_k": 100,
+      "temp_max_k": 390,
+      "solar_flux_wm2": 1361,
+      "day_length_hours": 708,
+      "radiation_msv_day": 1.37,
+      "atmosphere_composition": {},
+      "surface_hazards": [
+        "VACUUM",
+        "LONG_NIGHT",
+        "HIGH_RADIATION"
+      ],
+      "water_source": "SUBSURFACE_ICE",
+      "surface_traversable": true,
+      "estimated_fields": [
+        "radiation_msv_day",
+        "water_source"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "moon_southpole",
+      "terrain_seed": 4202,
+      "max_elevation_m": 35,
+      "ground_albedo_hex": "#989795",
+      "ground_roughness": 0.98,
+      "sky_zenith_hex": "#000000",
+      "sky_horizon_hex": "#000000",
+      "fog_color_hex": "#000000",
+      "fog_density": 0,
+      "sun_color_hex": "#FFF5E8",
+      "sun_intensity": 2,
+      "sun_angular_scale": 1,
+      "particle_effect": "NONE",
+      "skybox_body": "EARTH"
+    }
+  },
+  {
+    "world_id": "titan",
+    "display_name": "Titan",
+    "body_class": "MOON",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 1.352,
+      "surface_pressure_atm": 1.45,
+      "temp_mean_k": 94,
+      "temp_min_k": 90,
+      "temp_max_k": 96,
+      "solar_flux_wm2": 15,
+      "day_length_hours": 382.7,
+      "radiation_msv_day": 0.01,
+      "atmosphere_composition": {
+        "N2": 95,
+        "CH4": 5
+      },
+      "surface_hazards": [
+        "EXTREME_COLD",
+        "DENSE_HAZE",
+        "LOW_INSOLATION"
+      ],
+      "water_source": "SURFACE_ICE",
+      "surface_traversable": true,
+      "estimated_fields": [
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "water_source"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "titan_lakes",
+      "terrain_seed": 4203,
+      "max_elevation_m": 16,
+      "ground_albedo_hex": "#886439",
+      "ground_roughness": 0.88,
+      "sky_zenith_hex": "#582F13",
+      "sky_horizon_hex": "#EBA446",
+      "fog_color_hex": "#DE973F",
+      "fog_density": 0.03,
+      "sun_color_hex": "#FFC770",
+      "sun_intensity": 0.1,
+      "sun_angular_scale": 0.1,
+      "particle_effect": "HAZE",
+      "skybox_body": "SATURN"
+    }
+  },
+  {
+    "world_id": "venus",
+    "display_name": "Venus (Surface)",
+    "body_class": "TERRESTRIAL_PLANET",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE",
+      "CLOUD_DECK"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 8.87,
+      "surface_pressure_atm": 92,
+      "temp_mean_k": 737,
+      "temp_min_k": 720,
+      "temp_max_k": 755,
+      "solar_flux_wm2": 2601,
+      "day_length_hours": 2802,
+      "radiation_msv_day": 0.01,
+      "atmosphere_composition": {
+        "CO2": 96.5,
+        "N2": 3.5
+      },
+      "surface_hazards": [
+        "EXTREME_PRESSURE",
+        "EXTREME_HEAT"
+      ],
+      "water_source": "NONE",
+      "surface_traversable": true,
+      "estimated_fields": [
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "atmosphere_composition"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "venus_surface",
+      "terrain_seed": 4204,
+      "max_elevation_m": 26,
+      "ground_albedo_hex": "#A86B35",
+      "ground_roughness": 0.95,
+      "sky_zenith_hex": "#573319",
+      "sky_horizon_hex": "#F6BB62",
+      "fog_color_hex": "#D89337",
+      "fog_density": 0.05,
+      "sun_color_hex": "#FFCE7B",
+      "sun_intensity": 0.25,
+      "sun_angular_scale": 1.38,
+      "particle_effect": "HAZE",
+      "skybox_body": "NONE"
+    }
+  },
+  {
+    "world_id": "venus",
+    "display_name": "Venus (50 km Cloud Deck)",
+    "body_class": "TERRESTRIAL_PLANET",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE",
+      "CLOUD_DECK"
+    ],
+    "active_altitude_mode": "CLOUD_DECK",
+    "physics": {
+      "gravity_ms2": 8.72,
+      "surface_pressure_atm": 1,
+      "temp_mean_k": 325,
+      "temp_min_k": 315,
+      "temp_max_k": 335,
+      "solar_flux_wm2": 2601,
+      "day_length_hours": 96,
+      "radiation_msv_day": 0.1,
+      "atmosphere_composition": {
+        "CO2": 96.5,
+        "N2": 3.5
+      },
+      "surface_hazards": [
+        "SULFURIC_ACID_MIST",
+        "NO_SOLID_GROUND"
+      ],
+      "water_source": "NONE",
+      "surface_traversable": false,
+      "estimated_fields": [
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "atmosphere_composition"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "none",
+      "terrain_seed": 4205,
+      "max_elevation_m": 0,
+      "ground_albedo_hex": "#E8CB8B",
+      "ground_roughness": 0.5,
+      "sky_zenith_hex": "#A88242",
+      "sky_horizon_hex": "#FFF5D8",
+      "fog_color_hex": "#F4E3B5",
+      "fog_density": 0.015,
+      "sun_color_hex": "#FFF1CF",
+      "sun_intensity": 2.4,
+      "sun_angular_scale": 1.38,
+      "particle_effect": "ACID_MIST",
+      "skybox_body": "NONE"
+    }
+  },
+  {
+    "world_id": "europa",
+    "display_name": "Europa",
+    "body_class": "MOON",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 1.315,
+      "surface_pressure_atm": 1e-12,
+      "temp_mean_k": 102,
+      "temp_min_k": 50,
+      "temp_max_k": 125,
+      "solar_flux_wm2": 50.5,
+      "day_length_hours": 85.2,
+      "radiation_msv_day": 5400,
+      "atmosphere_composition": {
+        "O2": 100
+      },
+      "surface_hazards": [
+        "NEAR_VACUUM",
+        "EXTREME_COLD",
+        "LETHAL_JOVIAN_RADIATION",
+        "LOW_INSOLATION"
+      ],
+      "water_source": "SURFACE_ICE",
+      "surface_traversable": true,
+      "estimated_fields": [
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "atmosphere_composition"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "europa_ice",
+      "terrain_seed": 4206,
+      "max_elevation_m": 22,
+      "ground_albedo_hex": "#CBDDE3",
+      "ground_roughness": 0.64,
+      "sky_zenith_hex": "#000000",
+      "sky_horizon_hex": "#000000",
+      "fog_color_hex": "#000000",
+      "fog_density": 0,
+      "sun_color_hex": "#F6FBFF",
+      "sun_intensity": 0.2,
+      "sun_angular_scale": 0.19,
+      "particle_effect": "NONE",
+      "skybox_body": "JUPITER"
+    }
+  },
+  {
+    "world_id": "jupiter",
+    "display_name": "Jupiter",
+    "body_class": "GAS_GIANT",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE",
+      "ORBIT"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 24.79,
+      "surface_pressure_atm": 1001,
+      "temp_mean_k": 166,
+      "temp_min_k": 166,
+      "temp_max_k": 166,
+      "solar_flux_wm2": 0,
+      "day_length_hours": 9.93,
+      "radiation_msv_day": 0,
+      "atmosphere_composition": {
+        "H2": 90,
+        "He": 10
+      },
+      "surface_hazards": [
+        "NO_SOLID_SURFACE",
+        "EXTREME_PRESSURE"
+      ],
+      "water_source": "NONE",
+      "surface_traversable": false,
+      "estimated_fields": [
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "surface_pressure_atm",
+        "solar_flux_wm2",
+        "atmosphere_composition",
+        "water_source",
+        "temp_mean_k"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "none",
+      "terrain_seed": 4207,
+      "max_elevation_m": 0,
+      "ground_albedo_hex": "#C49874",
+      "ground_roughness": 1,
+      "sky_zenith_hex": "#402D24",
+      "sky_horizon_hex": "#DCA87E",
+      "fog_color_hex": "#B88665",
+      "fog_density": 0.05,
+      "sun_color_hex": "#FFF5E8",
+      "sun_intensity": 0.2,
+      "sun_angular_scale": 0.19,
+      "particle_effect": "NONE",
+      "skybox_body": "NONE"
+    }
+  },
+  {
+    "world_id": "sun",
+    "display_name": "Sun",
+    "body_class": "STAR",
+    "data_provenance": "CURATED_NASA_FACT_SHEET",
+    "altitude_modes": [
+      "SURFACE",
+      "ORBIT"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 274,
+      "surface_pressure_atm": 1001,
+      "temp_mean_k": 5778,
+      "temp_min_k": 5778,
+      "temp_max_k": 5778,
+      "solar_flux_wm2": 0,
+      "day_length_hours": 609,
+      "radiation_msv_day": 0,
+      "atmosphere_composition": {
+        "Plasma": 100
+      },
+      "surface_hazards": [
+        "NO_SOLID_SURFACE",
+        "EXTREME_HEAT"
+      ],
+      "water_source": "NONE",
+      "surface_traversable": false,
+      "estimated_fields": [
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "surface_pressure_atm",
+        "solar_flux_wm2",
+        "atmosphere_composition",
+        "water_source"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "none",
+      "terrain_seed": 4208,
+      "max_elevation_m": 0,
+      "ground_albedo_hex": "#FFBB44",
+      "ground_roughness": 1,
+      "sky_zenith_hex": "#000000",
+      "sky_horizon_hex": "#FFDC80",
+      "fog_color_hex": "#FFBA37",
+      "fog_density": 0,
+      "sun_color_hex": "#FFF5E8",
+      "sun_intensity": 1,
+      "sun_angular_scale": 1,
+      "particle_effect": "NONE",
+      "skybox_body": "NONE"
+    }
+  }
+]
