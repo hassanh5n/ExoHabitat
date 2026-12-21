@@ -191,14 +191,15 @@ def simplify(graph: RoverGraph, path: list[Cell], origin_m: list[float]) -> list
 
 
 def scout(world: WorldConfig, request: ScoutRequest, *,
-          sun: tuple[float, float, float] = DEFAULT_SUN) -> ScoutPlan:
+          sun: tuple[float, float, float] = DEFAULT_SUN, grid: TerrainGrid | None = None) -> ScoutPlan:
     p = world.physics
     if request.world_id != world.world_id:
         raise ValueError("Scout request refers to a different world")
     if (world.active_altitude_mode != "SURFACE" or not p.surface_traversable
             or p.temp_mean_k > MAX_TEMP_K or p.surface_pressure_atm > MAX_PRESSURE_ATM):
         raise ValueError("No traversable surface for this rover")
-    grid = TerrainGrid.load(world)
+    if grid is None:
+        grid = TerrainGrid.load(world)
     graph = RoverGraph(grid, p.gravity_ms2)
     row, col = grid_coords(*request.rover_pos)
     start = round(row), round(col)

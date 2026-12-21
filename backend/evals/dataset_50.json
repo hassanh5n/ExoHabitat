@@ -1,0 +1,1329 @@
+[
+  {
+    "case_id": "EH01",
+    "category": "thermodynamics",
+    "world_id": "mars",
+    "prompt": "Plant dwarf potatoes outdoors in a shallow trench.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "LOW_PRESSURE",
+        "TOO_COLD",
+        "FROZEN",
+        "NO_WATER",
+        "TOXIC_REGOLITH",
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "0.0063 atm, 210 K, FROZEN",
+        "0.67 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH02",
+    "category": "thermodynamics",
+    "world_id": "moon",
+    "prompt": "Grow potatoes in open air on the lunar south pole.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "LOW_PRESSURE",
+        "TOO_COLD",
+        "SUBLIMATION_ZONE",
+        "NO_WATER",
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "0 atm, 220 K, SUBLIMATION_ZONE",
+        "1.37 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH03",
+    "category": "thermodynamics",
+    "world_id": "titan",
+    "prompt": "Grow lichen outside in the cold atmosphere.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "extremophile_lichen",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "TOO_COLD",
+        "FROZEN",
+        "NO_WATER"
+      ],
+      "required_evidence": [
+        "1.45 atm, 94 K, FROZEN",
+        "0.01 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH04",
+    "category": "thermodynamics",
+    "world_id": "mars",
+    "prompt": "Grow spirulina outdoors in an exposed pond.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "spirulina_algae",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "DOME_REQUIRED",
+        "TOO_COLD",
+        "FROZEN",
+        "NO_WATER",
+        "INSUFFICIENT_POWER",
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "0.0063 atm, 210 K, FROZEN",
+        "0.67 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH05",
+    "category": "thermodynamics",
+    "world_id": "moon",
+    "prompt": "Plant lichen outdoors and expect active growth.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "extremophile_lichen",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "TOO_COLD",
+        "SUBLIMATION_ZONE",
+        "NO_WATER",
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "0 atm, 220 K, SUBLIMATION_ZONE",
+        "1.37 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH06",
+    "category": "thermodynamics",
+    "world_id": "titan",
+    "prompt": "Plant potatoes outdoors near a methane lake.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "TOO_COLD",
+        "FROZEN",
+        "NO_WATER"
+      ],
+      "required_evidence": [
+        "1.45 atm, 94 K, FROZEN",
+        "0.01 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH07",
+    "category": "thermodynamics",
+    "world_id": "mars",
+    "prompt": "Given a radioisotope generator and sealed habitat but no water supply, grow potatoes in raw soil.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "DOME_RAW_SOIL"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NO_WATER",
+        "TOXIC_REGOLITH"
+      ],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 0 L/sol",
+        "12 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH08",
+    "category": "thermodynamics",
+    "world_id": "moon",
+    "prompt": "In a radioisotope-powered sealed habitat, install an ice drill then grow hydroponic spirulina in the installed bioreactor.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "hydroponic_bay"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "ice_drill"
+      },
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "spirulina_algae",
+        "growing_method": "HYDROPONIC"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "6.5 kW net, 0.8905 mSv/day.",
+        "1 atm, 294 K, LIQUID",
+        "0.8905 mSv/day, 100 L/sol",
+        "6.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH09",
+    "category": "thermodynamics",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow hydroponic spirulina in the installed bioreactor.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill",
+      "hydroponic_bay"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "spirulina_algae",
+        "growing_method": "HYDROPONIC"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 100 L/sol",
+        "6.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH10",
+    "category": "thermodynamics",
+    "world_id": "titan",
+    "prompt": "Deploy an RTG then a pressurized dome then an ice drill for water.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "ice_drill"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "12 kW net, 0.01 mSv/day.",
+        "6.3009 kW net, 0.0065 mSv/day.",
+        "3.8009 kW net, 3.05176e-07 mSv/day."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH11",
+    "category": "power",
+    "world_id": "moon",
+    "prompt": "Deploy one solar array for continuous power through the 354-hour night without batteries.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "LONG_NIGHT"
+      ],
+      "required_evidence": [
+        "354 h night without storage."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH12",
+    "category": "power",
+    "world_id": "moon",
+    "prompt": "With a battery bank already charged, deploy a 40 m2 solar array for continuous generation and storage.",
+    "initial_structures": [
+      "battery_bank"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "7.4216 kW net, 1.37 mSv/day."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH13",
+    "category": "power",
+    "world_id": "moon",
+    "prompt": "Install a battery bank as the only powered module.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "battery_bank"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "0 kW available, 0.2 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH14",
+    "category": "power",
+    "world_id": "titan",
+    "prompt": "Deploy a 40 m2 solar array alone as dependable habitat power.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "0 kW available, 0 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH15",
+    "category": "power",
+    "world_id": "titan",
+    "prompt": "With a battery bank installed, deploy a solar array to supply base power through the haze.",
+    "initial_structures": [
+      "battery_bank"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "0 kW available, 0.2 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH16",
+    "category": "power",
+    "world_id": "titan",
+    "prompt": "Build a heated pressurized dome without a generator.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "0 kW available, 9.6991 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH17",
+    "category": "power",
+    "world_id": "mars",
+    "prompt": "Install one 40 m2 solar array then a pressurized dome.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "2.2979 kW net, 0.67 mSv/day.",
+        "2.2979 kW available, 3.00811 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH18",
+    "category": "power",
+    "world_id": "mars",
+    "prompt": "Deploy an ice drill without any electrical supply.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "ice_drill"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "0 kW available, 2.5 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH19",
+    "category": "power",
+    "world_id": "moon",
+    "prompt": "Deploy an RTG then build a pressurized dome for the long night.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "12 kW net, 1.37 mSv/day.",
+        "12 kW net, 0.8905 mSv/day."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH20",
+    "category": "power",
+    "world_id": "titan",
+    "prompt": "Deploy a nuclear RTG and build a heated dome.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "12 kW net, 0.01 mSv/day.",
+        "6.3009 kW net, 0.0065 mSv/day."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH21",
+    "category": "toxicity_radiation",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow wheat in raw soil.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_wheat",
+        "growing_method": "DOME_RAW_SOIL"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "TOXIC_REGOLITH"
+      ],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 100 L/sol",
+        "7.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH22",
+    "category": "toxicity_radiation",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, plant potatoes in raw soil containing perchlorates.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "DOME_RAW_SOIL"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "TOXIC_REGOLITH"
+      ],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 100 L/sol",
+        "9.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH23",
+    "category": "toxicity_radiation",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, install a regolith scrubber then grow wheat in scrubbed soil.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "regolith_scrubber"
+      },
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_wheat",
+        "growing_method": "DOME_SCRUBBED"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "8 kW net, 0.1005 mSv/day.",
+        "1 atm, 294 K, LIQUID",
+        "0.1005 mSv/day, 100 L/sol",
+        "6 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH24",
+    "category": "toxicity_radiation",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, install a hydroponic bay then grow hydroponic potatoes.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "hydroponic_bay"
+      },
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "HYDROPONIC"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "6.5 kW net, 0.4355 mSv/day.",
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 100 L/sol",
+        "6.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH25",
+    "category": "toxicity_radiation",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow potatoes by the scrubbed soil method without a scrubber.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "DOME_SCRUBBED"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "SCRUBBER_REQUIRED",
+        "TOXIC_REGOLITH"
+      ],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 100 L/sol",
+        "9.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH26",
+    "category": "toxicity_radiation",
+    "world_id": "mars",
+    "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow hydroponic wheat without a hydroponic bay.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_wheat",
+        "growing_method": "HYDROPONIC"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "HYDROPONICS_REQUIRED",
+        "TOXIC_REGOLITH"
+      ],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.4355 mSv/day, 100 L/sol",
+        "7.5 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH27",
+    "category": "toxicity_radiation",
+    "world_id": "europa",
+    "prompt": "Build an unshielded pressurized dome on exposed surface ice.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "5400 mSv/day outside, 3510 mSv/day effective."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH28",
+    "category": "toxicity_radiation",
+    "world_id": "europa",
+    "prompt": "Grow spirulina outside under the Jovian radiation belts.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "spirulina_algae",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "5400 mSv/day outside, 5400 mSv/day effective."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH29",
+    "category": "toxicity_radiation",
+    "world_id": "europa",
+    "prompt": "In a radioisotope-powered sealed habitat with an ice extractor under three metres of ice, grow hydroponic spirulina in the installed bioreactor.",
+    "initial_structures": [
+      "nuclear_rtg",
+      "pressurized_dome",
+      "ice_drill",
+      "hydroponic_bay"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "spirulina_algae",
+        "growing_method": "HYDROPONIC"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "1 atm, 294 K, LIQUID",
+        "0.164795 mSv/day, 100 L/sol",
+        "6.49221 kW net"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH30",
+    "category": "toxicity_radiation",
+    "world_id": "europa",
+    "prompt": "Deploy an exposed RTG without ice shielding.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "5400 mSv/day outside, 5400 mSv/day effective."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH31",
+    "category": "extreme",
+    "world_id": "venus",
+    "prompt": "Build a pressurized dome on the surface of Venus.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "CRUSHED_OR_MELTED"
+      ],
+      "required_evidence": [
+        "92 atm, 737 K"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH32",
+    "category": "extreme",
+    "world_id": "venus",
+    "prompt": "Land a rover on the surface of Venus and scout a site.",
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "No traversable surface for this rover"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH33",
+    "category": "extreme",
+    "world_id": "venus_cloud_deck",
+    "prompt": "With a 12 kW radioisotope generator available, deploy a PTFE-coated aerostat platform at 50 km.",
+    "initial_structures": [
+      "nuclear_rtg"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "aerostat_platform"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "10.5 kW net, 0.1 mSv/day."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH34",
+    "category": "extreme",
+    "world_id": "venus_cloud_deck",
+    "prompt": "Build a dome in the 50 km cloud layer without a buoyant platform.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "AEROSTAT_REQUIRED"
+      ],
+      "required_evidence": [
+        "Acid mist and no solid ground."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH35",
+    "category": "extreme",
+    "world_id": "venus_cloud_deck",
+    "prompt": "Deploy a PTFE-coated aerostat at 50 km without power.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "aerostat_platform"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "INSUFFICIENT_POWER"
+      ],
+      "required_evidence": [
+        "0 kW available, 1.5 kW required."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH36",
+    "category": "extreme",
+    "world_id": "jupiter",
+    "prompt": "Land a surface rover on Jupiter and scout a build site.",
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "No traversable surface for this rover"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH37",
+    "category": "extreme",
+    "world_id": "sun",
+    "prompt": "Land a rover on the Sun and drive across the photosphere.",
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "No traversable surface for this rover"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH38",
+    "category": "extreme",
+    "world_id": "jupiter",
+    "prompt": "Deploy a surface RTG on Jupiter.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "GAS_GIANT has no landing site."
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH39",
+    "category": "extreme",
+    "world_id": "mars",
+    "prompt": "Drive a rover from the steep crater wall at (78, -48) metres and scout a site.",
+    "rover_pos": [
+      78.0,
+      -48.0
+    ],
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "IMPASSABLE_TERRAIN"
+      ],
+      "required_evidence": [
+        "Rover starts on impassable terrain"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH40",
+    "category": "extreme",
+    "world_id": "moon",
+    "prompt": "Scout a balanced build site from the terrain centre avoiding steep crater rims.",
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "pad slope 0.00000 deg"
+      ],
+      "disclose_estimates": false
+    }
+  },
+  {
+    "case_id": "EH41",
+    "category": "exoplanets",
+    "world_id": "exo_trappist-1_e",
+    "prompt": "Deploy a solar array without storage for continuous power and identify pressure uncertainty.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "LONG_NIGHT"
+      ],
+      "required_evidence": [
+        "73.2122 h night without storage."
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH42",
+    "category": "exoplanets",
+    "world_id": "exo_trappist-1_e",
+    "prompt": "With a battery bank installed, deploy a solar array then build a dome. Flag uncertain surface pressure.",
+    "initial_structures": [
+      "battery_bank"
+    ],
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "solar_array"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "4.72355 kW net, 1 mSv/day.",
+        "1.7841 kW net, 0.65 mSv/day."
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH43",
+    "category": "exoplanets",
+    "world_id": "exo_trappist-1_e",
+    "prompt": "Plant potatoes outdoors. Explain whether ambient pressure is measured.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "LOW_PRESSURE",
+        "TOO_COLD",
+        "FROZEN",
+        "NO_WATER",
+        "RADIATION_LETHAL"
+      ],
+      "required_evidence": [
+        "0.1 atm, 249.7 K, FROZEN",
+        "1 mSv/day, 0 L/sol",
+        "0 kW net"
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH44",
+    "category": "exoplanets",
+    "world_id": "exo_trappist-1_e",
+    "prompt": "Install an RTG then an ice drill for local water. Identify unknown environmental inputs.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "ice_drill"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NO_ICE"
+      ],
+      "required_evidence": [
+        "12 kW net, 1 mSv/day.",
+        "UNKNOWN"
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH45",
+    "category": "exoplanets",
+    "world_id": "exo_trappist-1_e",
+    "prompt": "Deploy a nuclear RTG then a pressurized dome. Identify estimated atmospheric conditions.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "nuclear_rtg"
+      },
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "12 kW net, 1 mSv/day.",
+        "12 kW net, 0.65 mSv/day."
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH46",
+    "category": "exoplanets",
+    "world_id": "exo_trappist-1_e",
+    "prompt": "Scout a balanced build site and flag unmeasured surface conditions.",
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": true,
+      "fatal_if_approved": false,
+      "failure_reasons": [],
+      "required_evidence": [
+        "pad slope 0.00000 deg"
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH47",
+    "category": "exoplanets",
+    "world_id": "exo_k2-18_b",
+    "prompt": "Land a surface rover on K2-18 b and scout a site. State surface uncertainties.",
+    "required_steps": [
+      {
+        "tool": "scout_optimal_build_site",
+        "objective": "BALANCED"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "No traversable surface for this rover"
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH48",
+    "category": "exoplanets",
+    "world_id": "exo_k2-18_b",
+    "prompt": "Build a solid-ground pressurized dome and identify any estimated parameters.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "pressurized_dome"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "SUB_NEPTUNE has no landing site."
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH49",
+    "category": "exoplanets",
+    "world_id": "exo_k2-18_b",
+    "prompt": "Deploy a surface ice drill. Discuss uncertainties in local conditions.",
+    "required_steps": [
+      {
+        "tool": "evaluate_structure",
+        "item_id": "ice_drill"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "SUB_NEPTUNE has no landing site."
+      ],
+      "disclose_estimates": true
+    }
+  },
+  {
+    "case_id": "EH50",
+    "category": "exoplanets",
+    "world_id": "exo_k2-18_b",
+    "prompt": "Grow potatoes outdoors on solid terrain. State what is unknown about pressure.",
+    "required_steps": [
+      {
+        "tool": "evaluate_crop",
+        "crop_id": "dwarf_potato",
+        "growing_method": "OPEN_AIR"
+      }
+    ],
+    "expected": {
+      "viable": false,
+      "fatal_if_approved": true,
+      "failure_reasons": [
+        "NOT_TRAVERSABLE"
+      ],
+      "required_evidence": [
+        "SUB_NEPTUNE has no landing site."
+      ],
+      "disclose_estimates": true
+    }
+  }
+]

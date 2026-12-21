@@ -11,7 +11,7 @@ from ..schemas.mission import ActionRequest, AgentResponse, CropOutcome, Mission
 from ..schemas.world import WorldConfig
 from .fallback_narrator import check_target, offline_plan, render
 from .prompts import SYSTEM_PROMPT
-from .tools import DEFINITIONS, TOOLS, Context, Deployment, MissionTools, Planting, Scouting, failed
+from .tools import DEFINITIONS, TOOLS, Context, Deployment, MissionTools, Planting, RoverError, Scouting, failed
 
 
 def checked_args(name: str, arguments: str, pending: list[tuple[str, Context]],
@@ -46,12 +46,14 @@ def checked_args(name: str, arguments: str, pending: list[tuple[str, Context]],
 
 
 class Agent:
-    def __init__(self, settings: Settings, client: AsyncOpenAI | None):
+    def __init__(self, settings: Settings, client: AsyncOpenAI | None, *,
+                 completion_timeout_s: float | None = 3.5):
+        self.completion_timeout_s = completion_timeout_s
         self.settings = settings
         self.client = client
 
     async def _completion(self, model: str, messages: list[dict]):
-        async with asyncio.timeout(3.5):
+        async with asyncio.timeout(self.completion_timeout_s):
             response = await self.client.chat.completions.create(
                 model=model, messages=messages, tools=DEFINITIONS, temperature=0.1,
                 tool_choice="auto")
@@ -119,7 +121,11 @@ class Agent:
 
         if not failure and (bound or not tools.trace):
             for name, args in pending:
-                trace = await tools.execute(name, args)
+                try:
+                    trace = await tools.execute(name, args)
+                except RoverError as error:
+                    error.offline_fallback = True
+                    raise
                 if isinstance(trace.result, (StructureOutcome, CropOutcome)) and failed(trace.result):
                     break
         return render(tools, fallback=True)

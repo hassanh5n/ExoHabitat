@@ -47,7 +47,8 @@ def test_lifespan_openapi_health_cors_and_curated(settings):
         assert set(client.get("/openapi.json").json()["paths"]) == {
             "/api/health", "/api/worlds/curated", "/api/worlds/search", "/api/worlds/compile",
             "/api/mission/session", "/api/mission/action", "/api/scout/analyze", "/api/scout",
-            "/api/simulate", "/api/agent/chat", "/api/agent/command"}
+            "/api/simulate", "/api/agent/chat", "/api/agent/command",
+            "/api/evals/report", "/api/evals/latest"}
         for origin in ("http://localhost:3000", "https://mission.vercel.app"):
             cors = client.options("/api/mission/action", headers={"Origin": origin,
                                   "Access-Control-Request-Method": "POST"})

@@ -5,6 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SQLITE_PATH=/tmp/exohabitat.db
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/app ./app
+COPY backend/evals/latest_report.json ./evals/latest_report.json
 COPY frontend/public/heightmaps /srv/frontend/public/heightmaps
 USER 1000:1000
 EXPOSE 7860

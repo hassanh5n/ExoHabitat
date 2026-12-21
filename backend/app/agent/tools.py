@@ -44,6 +44,7 @@ async def resolve_world(tap: NasaTapClient, world_id: str,
 
 class RoverError(Exception):
     """A domain rejection must reach the caller even after a successful lookup."""
+    offline_fallback = False
 
 
 async def plan_route(world: WorldConfig, request: ScoutRequest) -> ScoutPlan:

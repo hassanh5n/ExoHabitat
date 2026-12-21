@@ -13,7 +13,7 @@ from .config import Settings
 from .data.nasa_tap_client import NasaTapClient, TapError
 from .db.database import database
 from .db.missions import Missions, SessionConflict
-from .routers import mission, scout, worlds
+from .routers import evals, mission, scout, worlds
 from .schemas.world import Contract, Text
 
 
@@ -43,7 +43,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="ExoHabitat", version="1.0", lifespan=lifespan)
     app.add_middleware(CORSMiddleware,
                        allow_origins=[o.strip().rstrip("/") for o in settings.cors_origins.split(",")],
-                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+                       allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
+                       expose_headers=["X-Execution-Mode"])
 
     def error(status: int, code: str, detail: str) -> JSONResponse:
         return JSONResponse(ErrorResponse(code=code, detail=detail).model_dump(), status_code=status)
@@ -71,7 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def unavailable(request: Request, exc: TapError):
         return error(503, "TAP_UNAVAILABLE", "NASA TAP unavailable. Try a curated world.")
 
-    for router in (worlds.router, mission.router, scout.router):
+    for router in (worlds.router, mission.router, scout.router, evals.router):
         app.include_router(router, prefix="/api", responses={
             status: {"model": ErrorResponse} for status in (404, 409, 422, 503)})
     return app

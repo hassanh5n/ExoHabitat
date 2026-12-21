@@ -1,0 +1,4 @@
+*.jsonl
+*.tmp
+*_smoke.json
+mock_report.json
