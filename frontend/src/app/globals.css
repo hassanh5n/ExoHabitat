@@ -1,0 +1,277 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #110f0e;
+  color: #fafafa;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  display: block;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 30px;
+  background: linear-gradient(#08090d55, transparent 18%, transparent 73%, #08090d85);
+}
+header,
+.brand,
+.strip,
+button,
+.picker,
+.telemetry,
+.hints {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  font-weight: 650;
+  letter-spacing: -0.6px;
+  font-size: 21px;
+  gap: 10px;
+  text-shadow: 0 1px 8px #0006;
+}
+.brand span {
+  font:
+    11px ui-monospace,
+    monospace;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-left: 1px solid #fff5;
+  margin-left: 5px;
+  padding-left: 15px;
+}
+button,
+select {
+  cursor: pointer;
+  pointer-events: auto;
+}
+button:disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+button,
+.picker {
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+button {
+  padding: 0 14px;
+  gap: 8px;
+  height: 42px;
+  justify-content: center;
+}
+button:hover:enabled,
+.picker:hover {
+  background-color: #ffffff20;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #7cf7e6;
+}
+select {
+  appearance: none;
+  padding: 0 33px 0 38px;
+  height: 42px;
+  border-radius: 8px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+option,
+optgroup {
+  background: #181b20;
+  color: white;
+}
+.picker svg {
+  position: absolute;
+  left: 12px;
+}
+.picker svg:last-child {
+  right: 10px;
+  left: auto;
+  width: 14px;
+}
+.world,
+.strip,
+.note,
+.loading {
+  background: #11151beb;
+  border: 1px solid #ffffff2b;
+  box-shadow: 0 6px 26px #0003;
+  backdrop-filter: blur(14px);
+}
+.world {
+  width: 258px;
+}
+.world svg:first-child,
+.telemetry svg {
+  color: #76efdc;
+}
+.bottom {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+.strip {
+  gap: 4px;
+  padding: 9px;
+  border-radius: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;
+}
+.strip svg {
+  width: 17px;
+  height: 17px;
+}
+.strip i {
+  width: 1px;
+  height: 26px;
+  background: #ffffff29;
+  margin: 0 5px;
+}
+.strip .picker {
+  background: #ffffff0c;
+  width: 218px;
+}
+.strip span {
+  padding: 4px 16px;
+}
+.primary {
+  background: #81efdb;
+  color: #092422;
+  font-weight: 650;
+}
+.primary:hover:enabled {
+  background: #b2fff1;
+}
+.deploy {
+  background: #ffffff18;
+}
+.telemetry {
+  gap: 10px;
+  min-width: 148px;
+  padding: 0 14px;
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.telemetry small {
+  display: block;
+  color: #c0c5ca;
+  margin-top: 4px;
+}
+.note,
+.loading {
+  font-size: 13px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+.loading {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.hints {
+  font-size: 12px;
+  gap: 10px;
+  text-shadow: 0 1px 4px #000;
+}
+.hints b {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fffa;
+}
+kbd {
+  border: 1px solid #fff6;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 11px;
+}
+@media (max-width: 920px) {
+  .overlay {
+    padding: 12px;
+  }
+  .strip {
+    padding: 6px;
+    gap: 2px;
+  }
+  .strip button {
+    padding: 0 10px;
+  }
+  .telemetry {
+    min-width: 128px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 765px) {
+  .overlay {
+    padding: 16px;
+  }
+  .brand span,
+  .strip i {
+    display: none;
+  }
+  .strip {
+    max-width: 530px;
+  }
+}
+@media (max-width: 540px) {
+  .overlay {
+    padding: 10px;
+  }
+  .world {
+    width: 50%;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .telemetry {
+    display: none;
+  }
+  .strip {
+    gap: 4px;
+    padding: 5px;
+  }
+  .strip .picker {
+    width: 60%;
+  }
+  button,
+  select,
+  .picker {
+    font-size: 12px;
+  }
+  button {
+    padding: 0 8px;
+    gap: 4px;
+    height: 36px;
+  }
+  .hints {
+    font-size: 10px;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "world_id": "exo_trappist-1_e",
+    "display_name": "TRAPPIST-1 e",
+    "body_class": "ROCKY_EXOPLANET",
+    "data_provenance": "NASA_EXOPLANET_TAP",
+    "altitude_modes": [
+      "SURFACE"
+    ],
+    "active_altitude_mode": "SURFACE",
+    "physics": {
+      "gravity_ms2": 8.01772424385633,
+      "surface_pressure_atm": 0.1,
+      "temp_mean_k": 249.7,
+      "temp_min_k": 249.7,
+      "temp_max_k": 249.7,
+      "solar_flux_wm2": 879.206,
+      "day_length_hours": 146.424312,
+      "radiation_msv_day": 1.0,
+      "atmosphere_composition": {
+        "CO2": 95.0,
+        "N2": 5.0
+      },
+      "surface_hazards": [
+        "UNKNOWN_RADIATION",
+        "THIN_ATMOSPHERE"
+      ],
+      "water_source": "UNKNOWN",
+      "surface_traversable": true,
+      "estimated_fields": [
+        "body_class",
+        "altitude_modes",
+        "active_altitude_mode",
+        "surface_traversable",
+        "surface_pressure_atm",
+        "temp_mean_k",
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "atmosphere_composition",
+        "surface_hazards",
+        "water_source",
+        "heightmap_id",
+        "terrain_seed",
+        "max_elevation_m",
+        "ground_albedo_hex",
+        "ground_roughness",
+        "sky_zenith_hex",
+        "sky_horizon_hex",
+        "fog_color_hex",
+        "fog_density",
+        "sun_color_hex",
+        "sun_intensity",
+        "sun_angular_scale",
+        "particle_effect",
+        "skybox_body"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "mars_jezero",
+      "terrain_seed": 3675639673,
+      "max_elevation_m": 28.0,
+      "ground_albedo_hex": "#A85632",
+      "ground_roughness": 0.92,
+      "sky_zenith_hex": "#3B2418",
+      "sky_horizon_hex": "#C87D55",
+      "fog_color_hex": "#B86E48",
+      "fog_density": 0.001,
+      "sun_color_hex": "#FF9E6D",
+      "sun_intensity": 0.646,
+      "sun_angular_scale": 0.65,
+      "particle_effect": "NONE",
+      "skybox_body": "NONE"
+    }
+  },
+  {
+    "world_id": "exo_k2-18_b",
+    "display_name": "K2-18 b",
+    "body_class": "SUB_NEPTUNE",
+    "data_provenance": "NASA_EXOPLANET_TAP",
+    "altitude_modes": [
+      "ORBIT"
+    ],
+    "active_altitude_mode": "ORBIT",
+    "physics": {
+      "gravity_ms2": 15.57359361925617,
+      "surface_pressure_atm": 0.0,
+      "temp_mean_k": 284.0,
+      "temp_min_k": 284.0,
+      "temp_max_k": 284.0,
+      "solar_flux_wm2": 1367.8049999999998,
+      "day_length_hours": 24.0,
+      "radiation_msv_day": 1.0,
+      "atmosphere_composition": {},
+      "surface_hazards": [
+        "NO_SOLID_SURFACE"
+      ],
+      "water_source": "UNKNOWN",
+      "surface_traversable": false,
+      "estimated_fields": [
+        "body_class",
+        "altitude_modes",
+        "active_altitude_mode",
+        "surface_traversable",
+        "surface_pressure_atm",
+        "temp_mean_k",
+        "temp_min_k",
+        "temp_max_k",
+        "day_length_hours",
+        "radiation_msv_day",
+        "atmosphere_composition",
+        "surface_hazards",
+        "water_source",
+        "heightmap_id",
+        "terrain_seed",
+        "max_elevation_m",
+        "ground_albedo_hex",
+        "ground_roughness",
+        "sky_zenith_hex",
+        "sky_horizon_hex",
+        "fog_color_hex",
+        "fog_density",
+        "sun_color_hex",
+        "sun_intensity",
+        "sun_angular_scale",
+        "particle_effect",
+        "skybox_body"
+      ]
+    },
+    "visuals": {
+      "heightmap_id": "none",
+      "terrain_seed": 2090811321,
+      "max_elevation_m": 0.0,
+      "ground_albedo_hex": "#C49874",
+      "ground_roughness": 1.0,
+      "sky_zenith_hex": "#402D24",
+      "sky_horizon_hex": "#DCA87E",
+      "fog_color_hex": "#B88665",
+      "fog_density": 0.0,
+      "sun_color_hex": "#FF9E6D",
+      "sun_intensity": 1.005,
+      "sun_angular_scale": 0.19,
+      "particle_effect": "NONE",
+      "skybox_body": "NONE"
+    }
+  }
+]
