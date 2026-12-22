@@ -13,7 +13,12 @@ export function route(scene: Scene, grid: Grid) {
   const cyan = material(scene, 'scout', '#32F6FF', 0, 0.4, 2)
   let root: TransformNode | undefined
   let marker: ReturnType<typeof CreateTorus> | undefined
-  const unsubscribe = useMissionStore.subscribe(({ plan }, before) => {
+  const unsubscribe = useMissionStore.subscribe(({ plan, rover }, before) => {
+    if (plan && rover.waypoint >= plan.path_waypoints.length && root) {
+      root.dispose()
+      root = marker = undefined
+      return
+    }
     if (plan === before.plan) return
     root?.dispose()
     marker = undefined

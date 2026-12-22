@@ -2,10 +2,16 @@
 
 :root {
   color-scheme: dark;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #110f0e;
-  color: #fafafa;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: #171514;
+  color: #fffaf5;
+  --accent: #8af0dc;
+  --dim: #c6cecf;
+  --line: #f2f6ff30;
+  --panel: #11171bee;
 }
+::selection { background: var(--accent); color: #112421 }
 canvas {
   width: 100%;
   height: 100%;
@@ -19,56 +25,32 @@ canvas {
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding: 24px 30px;
-  background: linear-gradient(#08090d55, transparent 18%, transparent 73%, #08090d85);
+  background: linear-gradient(#0e0e13aa, transparent 17%, transparent 69%, #070a0ec2);
 }
-header,
-.brand,
-.strip,
-button,
-.picker,
-.telemetry,
-.hints {
+header, .brand, .strip, button, .picker, .telemetry, .hints, .conditions, .resources {
   display: flex;
   align-items: center;
 }
-header {
-  justify-content: space-between;
-  gap: 16px;
-}
+header { gap: 24px; text-shadow: 0 2px 6px #0007 }
 .brand {
   font-weight: 650;
-  letter-spacing: -0.6px;
-  font-size: 21px;
+  letter-spacing: -.035em;
+  font-size: 23px;
   gap: 10px;
-  text-shadow: 0 1px 8px #0006;
+  margin-right: auto;
 }
-.brand span {
-  font:
-    11px ui-monospace,
-    monospace;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border-left: 1px solid #fff5;
-  margin-left: 5px;
-  padding-left: 15px;
-}
-button,
-select {
+button, select {
   cursor: pointer;
   pointer-events: auto;
+  transition: background-color .16s, color .16s;
 }
-button:disabled {
-  opacity: 0.57;
-  cursor: default;
-}
-button,
-.picker {
+button:disabled { opacity: .65; cursor: default }
+button, .picker {
   font-size: 14px;
   font-weight: 500;
   position: relative;
-  border-radius: 8px;
+  border-radius: 7px;
   white-space: nowrap;
 }
 button {
@@ -77,201 +59,150 @@ button {
   height: 42px;
   justify-content: center;
 }
-button:hover:enabled,
-.picker:hover {
-  background-color: #ffffff20;
-}
-button:focus-visible,
-select:focus-visible {
-  outline: 2px solid #7cf7e6;
-}
+button:hover:enabled, .picker:hover { background-color: #323b41 }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 select {
   appearance: none;
   padding: 0 33px 0 38px;
   height: 42px;
-  border-radius: 8px;
+  border-radius: 7px;
   width: 100%;
   position: relative;
+  text-overflow: ellipsis;
   z-index: 2;
 }
-option,
-optgroup {
-  background: #181b20;
-  color: white;
-}
-.picker svg {
-  position: absolute;
-  left: 12px;
-}
-.picker svg:last-child {
-  right: 10px;
-  left: auto;
-  width: 14px;
-}
-.world,
-.strip,
-.note,
-.loading {
-  background: #11151beb;
-  border: 1px solid #ffffff2b;
+option, optgroup { background: #181b20; color: white }
+.overlay svg:not(.brand svg) { width: 17px; height: 17px; flex: none }
+.picker svg { position: absolute; left: 12px }
+.picker svg:last-child { right: 10px; left: auto }
+.world, .strip, .note, .loading, .guide, .resources {
+  background: var(--panel);
+  border: 1px solid var(--line);
   box-shadow: 0 6px 26px #0003;
   backdrop-filter: blur(14px);
 }
-.world {
-  width: 258px;
+.world { width: 252px }
+.world svg:first-child, .telemetry svg, .resources svg, .guide-toggle svg:first-child { color: var(--accent) }
+.conditions, .resources { gap: 7px; font-size: 13px; font-weight: 500 }
+.conditions svg + svg, .resources svg + svg { margin-left: 10px }
+.resources { padding: 7px 13px; border-radius: 8px }
+.resources span { margin-left: 8px; border-left: 1px solid var(--line); padding-left: 13px }
+.guide {
+  margin-top: 28px;
+  align-self: flex-start;
+  border-radius: 12px;
+  pointer-events: auto;
 }
-.world svg:first-child,
-.telemetry svg {
-  color: #76efdc;
+.guide-toggle {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 18px;
+  height: 49px;
+  gap: 10px;
 }
+.guide-toggle svg:last-child { margin-left: auto; color: var(--dim) }
+.brief { padding: 0 18px 18px; width: 304px }
+.steps { display: flex; gap: 5px; margin: 0 0 15px }
+.steps i { height: 3px; border-radius: 1px; flex: 1; background: var(--line) }
+.steps .active { background: #ffd198 }
+.steps .done { background: var(--accent) }
+.brief h2 { font-size: 16px; line-height: 1.3; font-weight: 600 }
+.brief h2 span { font: 13px Consolas, monospace; color: #ffd198; margin-right: 10px }
+.brief p { color: var(--dim); margin-top: 5px; font-size: 14px; line-height: 1.45 }
+.brief button { margin-top: 15px; width: 100% }
 .bottom {
+  margin-top: auto;
   align-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   max-width: 100%;
 }
 .strip {
   gap: 4px;
-  padding: 9px;
-  border-radius: 15px;
+  padding: 8px;
+  border-radius: 13px;
   flex-wrap: wrap;
   justify-content: center;
   pointer-events: auto;
 }
-.strip svg {
-  width: 17px;
-  height: 17px;
-}
-.strip i {
-  width: 1px;
-  height: 26px;
-  background: #ffffff29;
-  margin: 0 5px;
-}
-.strip .picker {
-  background: #ffffff0c;
-  width: 218px;
-}
-.strip span {
-  padding: 4px 16px;
-}
-.primary {
-  background: #81efdb;
-  color: #092422;
-  font-weight: 650;
-}
-.primary:hover:enabled {
-  background: #b2fff1;
-}
-.deploy {
-  background: #ffffff18;
-}
+.strip i { width: 1px; height: 26px; background: var(--line); margin: 0 5px }
+.strip .picker { background: #ffffff0d; width: 217px }
+.strip span { padding: 4px 16px }
+.primary { background: var(--accent); color: #092422; font-weight: 650 }
+.primary:hover:enabled { background: #bbffef }
+.deploy { background: #ffffff18 }
 .telemetry {
   gap: 10px;
   min-width: 148px;
   padding: 0 14px;
-  font:
-    13px ui-monospace,
-    monospace;
+  font: 13px Consolas, monospace;
 }
-.telemetry small {
-  display: block;
-  color: #c0c5ca;
-  margin-top: 4px;
-}
-.note,
-.loading {
+.telemetry small { display: block; color: var(--dim); margin-top: 4px }
+.note, .loading {
   font-size: 13px;
-  padding: 9px 15px;
+  padding: 8px 14px;
   border-radius: 8px;
   text-align: center;
+  overflow-wrap: anywhere;
 }
-.loading {
-  position: absolute;
-  top: 46%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.loading { position: absolute; top: 48%; left: 50%; transform: translate(-50%,-50%) }
+.hints { font-size: 12px; gap: 10px; text-shadow: 0 1px 4px #000 }
+.hints b { width: 3px; height: 3px; border-radius: 50%; background: #fffa }
+kbd { border: 1px solid #fff6; border-radius: 4px; padding: 1px 5px; font-size: 11px }
+.pinch { display: none }
+@media (pointer:coarse) {
+  .hints span:first-child, .scroll { display: none }
+  .pinch { display: inline }
 }
-.hints {
-  font-size: 12px;
-  gap: 10px;
-  text-shadow: 0 1px 4px #000;
+@media (max-width: 920px), (max-height: 620px) {
+  .overlay { padding: 12px }
+  .guide { margin-top: 12px }
+  .strip { padding: 6px; gap: 2px }
+  .strip button { padding: 0 10px }
+  .telemetry { min-width: 128px; padding: 0 8px }
+  .bottom { gap: 6px }
+  .guide-toggle { height: 40px; font-size: 15px }
+  .brief { width: 267px; padding: 0 14px 14px }
+  .brief p { font-size: 13px }
+  .brief button { margin-top: 10px; height: 38px }
+  .steps { margin-bottom: 10px }
 }
-.hints b {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #fffa;
+@media (max-width: 815px) {
+  .strip i, .conditions { display: none }
+  .strip { max-width: 532px }
 }
-kbd {
-  border: 1px solid #fff6;
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 11px;
+@media (max-width: 560px) {
+  .overlay { padding: 10px }
+  header { gap: 8px }
+  .world { width: 53% }
+  .brand { font-size: 17px; gap: 6px }
+  .brand svg { width: 24px }
+  .guide { align-self: stretch }
+  .guide:has([aria-expanded=false]) { align-self: flex-start }
+  .brief { width: 100% }
+  .telemetry { display: none }
+  .strip { gap: 4px; padding: 5px; max-width: 360px }
+  .strip .picker { width: 60% }
+  button, select, .picker, .resources, .note { font-size: 12px }
+  button { padding: 0 8px; gap: 4px; height: 40px }
+  .strip button { padding: 0 7px }
+  .hints { font-size: 11px; gap: 5px }
+  .resources { padding: 6px; gap: 4px }
+  .resources span { padding-left: 6px; margin-left: 2px }
 }
-@media (max-width: 920px) {
-  .overlay {
-    padding: 12px;
-  }
-  .strip {
-    padding: 6px;
-    gap: 2px;
-  }
-  .strip button {
-    padding: 0 10px;
-  }
-  .telemetry {
-    min-width: 128px;
-    padding: 0 8px;
-  }
+@media (max-height: 540px) {
+  .guide { max-height: calc(100dvh - 178px); overflow-y: auto }
+  .hints { display: none }
+  .resources, .note { padding: 4px 10px }
+  .telemetry { display: none }
+  .strip { max-width: 100% }
+  .bottom { gap: 3px }
+  .brief p { font-size: 12px }
 }
-@media (max-width: 765px) {
-  .overlay {
-    padding: 16px;
-  }
-  .brand span,
-  .strip i {
-    display: none;
-  }
-  .strip {
-    max-width: 530px;
-  }
-}
-@media (max-width: 540px) {
-  .overlay {
-    padding: 10px;
-  }
-  .world {
-    width: 50%;
-  }
-  .brand {
-    font-size: 16px;
-    gap: 5px;
-  }
-  .telemetry {
-    display: none;
-  }
-  .strip {
-    gap: 4px;
-    padding: 5px;
-  }
-  .strip .picker {
-    width: 60%;
-  }
-  button,
-  select,
-  .picker {
-    font-size: 12px;
-  }
-  button {
-    padding: 0 8px;
-    gap: 4px;
-    height: 36px;
-  }
-  .hints {
-    font-size: 10px;
-    gap: 5px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  button, select { transition: none }
 }

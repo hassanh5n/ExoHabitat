@@ -45,22 +45,25 @@ class Pacer:
                 await asyncio.sleep(remaining)
             self.next_start = perf_counter() + self.delay_s
 
-    async def request(self, create, **kwargs):
+    async def request(self, create, *, diagnostic=None, **kwargs):
         for attempt in range(4):
             await self.wait()
             try:
                 return await create(**kwargs)
             except APIStatusError as error:
-                if error.status_code != 429 or attempt == 3:
+                if error.status_code not in (429, 502, 503, 504) or attempt == 3:
                     raise
                 retry = error.response.headers.get("retry-after", "")
                 delay_s = max(2 ** attempt, int(retry) if retry.isdigit() else 0)
+                if diagnostic:
+                    diagnostic("backoff", attempt=attempt + 1, status=error.status_code, delay_s=delay_s)
                 self.next_start = max(self.next_start, perf_counter() + delay_s)
 
 
 class Provider:
     """Per-turn adapter for the Phase 3 chat.completions interface."""
-    def __init__(self, client, pacer):
+    def __init__(self, client, pacer, diagnostic=None):
+        self.diagnostic = diagnostic
         self.client = client
         self.pacer = pacer
         self.models = []
@@ -82,7 +85,8 @@ class Provider:
                                             tool_calls=calls or None)
             return SimpleNamespace(choices=[SimpleNamespace(message=message)])
         self.models.append(kwargs["model"])
-        result = await self.pacer.request(self.client.chat.completions.create, **kwargs)
+        result = await self.pacer.request(self.client.chat.completions.create,
+                                          diagnostic=self.diagnostic, **kwargs)
         self.models[-1] = result.model or kwargs["model"]
         if result.usage is None or result.usage.total_tokens is None:
             self.tokens = None
@@ -103,7 +107,7 @@ async def baseline(case, settings, provider):
     return Prediction.model_validate_json(result.choices[0].message.content).model_dump()
 
 
-async def grounded(case: Case, settings, provider):
+async def grounded(case: Case, settings, provider, diagnostic=None):
     world = case.world
     state = MissionState(session_id=case.case_id, world_id=world.world_id,
                          altitude_mode=world.active_altitude_mode, rover_pos=case.rover_pos,
@@ -112,7 +116,7 @@ async def grounded(case: Case, settings, provider):
     req = ActionRequest(session_id=case.case_id, action_type="PROMPT", prompt=case.prompt)
     # Provider enforces its own timeout. Time in the global RPM queue must not
     # consume the interactive agent's 3.5 second budget.
-    agent = Agent(settings, provider, completion_timeout_s=None)
+    agent = Agent(settings, provider, completion_timeout_s=None, diagnostic=diagnostic)
     try:
         response = await agent.run(world, state, req)
     except RoverError as exc:
@@ -146,14 +150,14 @@ async def grounded(case: Case, settings, provider):
         guardrail_applied=response.guardrail_applied)
 
 
-async def evaluate(case, arm, settings, client, pacer):
-    provider = Provider(client, pacer)
+async def evaluate(case, arm, settings, client, pacer, *, diagnostic=None):
+    provider = Provider(client, pacer, diagnostic)
     start = perf_counter()
     fallback = False
     if arm == "baseline":
         data = await baseline(case, settings, provider)
     else:
-        fallback, data = await grounded(case, settings, provider)
+        fallback, data = await grounded(case, settings, provider, diagnostic)
     mode = "mock" if client is None else "offline_fallback" if fallback else "live"
     return Turn(case_id=case.case_id, arm=arm, execution_mode=mode,
                 models=provider.models, latency_ms=1000 * (perf_counter() - start),

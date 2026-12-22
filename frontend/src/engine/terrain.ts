@@ -5,6 +5,7 @@ import '@babylonjs/core/Meshes/thinInstanceMesh'
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector'
 import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture'
 import { Texture } from '@babylonjs/core/Materials/Textures/texture'
+import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase'
 import { PhysicsAggregate } from '@babylonjs/core/Physics/v2/physicsAggregate'
 import { PhysicsShapeType } from '@babylonjs/core/Physics/v2/IPhysicsEnginePlugin'
 import type { Scene } from '@babylonjs/core/scene'
@@ -22,7 +23,34 @@ export function venusRelief(v: WorldVisuals) {
   return grid(pixels, v.max_elevation_m)
 }
 
-// Tileable, seeded multiscale grit. This affects albedo only, never navigation.
+// Layer wind ripples, exposed strata and grit in world space. Keep the PBR
+// lighting path so shadows, roughness and the scene's fog work on every layer.
+class Sediment extends MaterialPluginBase {
+  override getCustomCode(stage: string) {
+    if (stage !== 'fragment') return null
+    return {
+      CUSTOM_FRAGMENT_BEFORE_LIGHTS: `
+        #ifdef ALBEDO
+        vec2 bed = vPositionW.xz;
+        vec2 drift = mat2(.81,.58,-.58,.81)*bed;
+        float grain = texture2D(albedoSampler, drift*.32).r;
+        float sedimentMask = texture2D(albedoSampler, bed*.017).r;
+        float slope = 1.-clamp(geometricNormalW.y,0.,1.);
+        float rock = smoothstep(.025,.25,slope + .19*(sedimentMask-.75));
+        float phase = drift.x*18. + sin(drift.y*2.3) + sedimentMask*24.;
+        float sand = (1.-rock)*(1.-smoothstep(.2,2.4,fwidth(phase)));
+        float strata = sin(vPositionW.y*2. + sedimentMask*19. + grain*3.);
+        normalW = normalize(normalW + vec3(.81,0.,-.58)*cos(phase)*sand*.075);
+        surfaceAlbedo *= clamp(1.56 + 1.7*(sedimentMask-.75) + 1.2*(grain-.75),.56,2.1);
+        surfaceAlbedo *= mix(vec3(1. + .08*sin(phase)*sand),
+                             vec3(.62,.68,.73) + .068*strata, rock);
+        #endif
+      `,
+    }
+  }
+}
+
+// Tileable, seeded multiscale relief. Normals affect light only, never navigation.
 function regolith(scene: Scene, rand: () => number, ice: boolean) {
   const n = 512,
     noise = new Float32Array(n * n)
@@ -43,17 +71,27 @@ function regolith(scene: Scene, rand: () => number, ice: boolean) {
         (step === 1 ? 1.6 : 0.62)
     }
   }
-  const pixels = new Uint8Array(n * n * 4)
+  const pixels = new Uint8Array(n * n * 4), normals = new Uint8Array(pixels.length)
+  const height = (x: number, y: number) => noise[((y + n) % n) * n + ((x + n) % n)]
   for (let i = 0; i < noise.length; i++) {
-    const t = Math.min(255, Math.max(60, 196 + noise[i] * 59))
+    const x = i % n, y = Math.floor(i / n)
+    const t = Math.min(255, Math.max(60, 196 + noise[i] * 46))
     const crack =
       ice &&
       Math.abs(Math.sin((((i % n) + Math.floor(i / n)) * Math.PI * 2) / n + noise[i] * 0.24)) < 0.035
     pixels.set(crack ? [159, 90, 68, 255] : [t, t, t, 255], i * 4)
+    const dx = (height(x-1,y) - height(x+1,y)) * .27
+    const dy = (height(x,y-1) - height(x,y+1)) * .27
+    const scale = 127 / Math.hypot(dx,dy,1)
+    normals.set([128 + dx*scale,128 + dy*scale,128 + scale,255],i*4)
   }
-  const texture = RawTexture.CreateRGBATexture(pixels, n, n, scene)
-  texture.wrapU = texture.wrapV = Texture.WRAP_ADDRESSMODE
-  return texture
+  const tile = (bytes: Uint8Array) => {
+    const texture = RawTexture.CreateRGBATexture(bytes, n, n, scene)
+    texture.wrapU = texture.wrapV = Texture.WRAP_ADDRESSMODE
+    texture.anisotropicFilteringLevel = 8
+    return texture
+  }
+  return { color: tile(pixels), bump: tile(normals) }
 }
 
 export function terrain(scene: Scene, world: WorldConfig, data: Grid, drivable: boolean) {
@@ -67,7 +105,15 @@ export function terrain(scene: Scene, world: WorldConfig, data: Grid, drivable: 
   geometry.uvs = data.uvs
   geometry.applyToMesh(ground)
   const surface = material(scene, 'regolith', v.ground_albedo_hex, 0, v.ground_roughness)
-  surface.albedoTexture = regolith(scene, rand, world.world_id === 'europa')
+  if (world.world_id === 'mars') {
+    surface.albedoColor.r *= .84
+    surface.albedoColor.g *= 1.18
+    surface.albedoColor.b *= 1.36
+  }
+  const detail = regolith(scene, rand, world.world_id === 'europa')
+  surface.albedoTexture = detail.color
+  surface.bumpTexture = detail.bump
+  new Sediment(surface, 'sediment', 200, {}, true, true)
   ground.material = surface
   ground.receiveShadows = true
   if (drivable) new PhysicsAggregate(ground, PhysicsShapeType.MESH, { mass: 0, friction: 0.8 }, scene)
@@ -79,7 +125,7 @@ export function terrain(scene: Scene, world: WorldConfig, data: Grid, drivable: 
     uv: number[] = []
   const edge = SIZE - 1,
     count = edge * 4
-  for (let layer = 0; layer <= 24; layer++) {
+  for (let layer = 0; layer <= 44; layer++) {
     for (let i = 0; i < count; i++) {
       const k = i % edge
       const [x, z] =
@@ -93,18 +139,18 @@ export function terrain(scene: Scene, world: WorldConfig, data: Grid, drivable: 
       const a = (i / count) * Math.PI * 2
       const ridge =
         0.5 +
-        0.22 * Math.sin(13 * a + layer * 0.16) +
-        0.09 * Math.sin(31 * a) +
-        0.06 * Math.cos(61 * a) +
-        rand() * 0.14
-      const scale = 1 + layer * 0.065
-      const blend = Math.min(1, layer / 9)
+        0.24 * Math.sin(7 * a + layer * 0.14) +
+        0.12 * Math.sin(19 * a + layer * 0.24) +
+        0.055 * Math.cos(49 * a + layer * 0.35) +
+        0.027 * Math.sin(119 * a) + rand() * 0.036
+      const scale = 1 + layer * 0.043
+      const blend = Math.min(1, layer / 12)
       rim.push(
         x * scale,
-        data.height(x, z) * (1 - blend) + blend * (ridge * 40 + layer * 0.53),
+        data.height(x, z) * (1 - blend) + blend * (ridge * 43 + layer * .62),
         z * scale,
       )
-      uv.push((x * scale) / 15, (z * scale) / 15)
+      uv.push((x * scale) / 10, (z * scale) / 10)
       if (layer) {
         const p = (layer - 1) * count + i,
           q = (layer - 1) * count + ((i + 1) % count)
@@ -123,18 +169,40 @@ export function terrain(scene: Scene, world: WorldConfig, data: Grid, drivable: 
   outer.applyToMesh(belt)
   belt.material = surface
 
-  const stones = CreateIcoSphere('scree', { radius: 1, subdivisions: 1, flat: true }, scene)
+  const stones = CreateIcoSphere('scree', { radius: 1, subdivisions: 2, flat: false }, scene)
+  const vertices = stones.getVerticesData('position')!
+  for (let i = 0; i < vertices.length; i += 3) {
+    const x = vertices[i], y = vertices[i+1], z = vertices[i+2]
+    const scale = 1 + .16 * Math.sin(4*x + 3*z) * Math.cos(6*y + x)
+    vertices[i] = x * scale + .17*y
+    vertices[i+1] = Math.min(.77 + .09*z, y * scale)
+    vertices[i+2] = z * scale
+  }
+  stones.setVerticesData('position', vertices)
+  const stoneNormals: number[] = []
+  VertexData.ComputeNormals(vertices, stones.getIndices()!, stoneNormals)
+  stones.setVerticesData('normal', stoneNormals)
   const stone = material(scene, 'weathered rock', v.ground_albedo_hex, 0, v.ground_roughness)
-  stone.albedoColor = surface.albedoColor.scale(0.58)
+  stone.albedoColor = surface.albedoColor.scale(0.93)
+  stone.albedoTexture = detail.color
+  stone.bumpTexture = detail.bump
   stones.material = stone
   stones.receiveShadows = true
-  const matrices = []
-  for (let i = 0; i < 3800; i++) {
-    const spread = i < 900 ? 22 : 99
+  // Keep the more detailed geometry and shadow pass for larger rocks.
+  const grit = CreateIcoSphere('gravel', { radius: 1, subdivisions: 1, flat: false }, scene)
+  grit.material = stone
+  grit.receiveShadows = true
+  const blocks = { matrices: [] as number[], colors: [] as number[] }
+  const pebbles = { matrices: [] as number[], colors: [] as number[] }
+  for (let i = 0; i < 4600; i++) {
+    const spread = i < 1700 ? 22 : 99
     const x = (rand() * 2 - 1) * spread,
       z = (rand() * 2 - 1) * spread
-    if (Math.hypot(x, z) < 2.6) continue
-    const size = 0.025 + rand() ** 6 * (spread === 22 ? 0.22 : 0.75)
+    if (Math.hypot(x, z) < 2.1) continue
+    const size = 0.017 + rand() ** 7 * (spread === 22 ? 0.32 : 0.84)
+    const { matrices, colors } = size > .115 ? blocks : pebbles
+    const shade = .4 + rand() * .95
+    colors.push(shade, shade, shade, 1)
     const matrix = Matrix.Compose(
       new Vector3(size, size * (0.3 + rand() * 0.6), size * 0.8),
       Quaternion.RotationYawPitchRoll(rand() * 6, 0.25 * rand(), 0.3 * rand()),
@@ -142,7 +210,10 @@ export function terrain(scene: Scene, world: WorldConfig, data: Grid, drivable: 
     )
     matrices.push(...matrix.asArray())
   }
-  stones.thinInstanceSetBuffer('matrix', new Float32Array(matrices), 16)
+  for (const [mesh, batch] of [[stones, blocks], [grit, pebbles]] as const) {
+    mesh.thinInstanceSetBuffer('matrix', new Float32Array(batch.matrices), 16)
+    mesh.thinInstanceSetBuffer('color', new Float32Array(batch.colors), 4)
+  }
   if (world.world_id === 'titan') {
     const lake = new Mesh('methane basins', scene)
     const water = new VertexData()

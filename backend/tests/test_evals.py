@@ -10,7 +10,7 @@ from unittest.mock import AsyncMock
 
 from fastapi.testclient import TestClient
 import httpx
-from openai import RateLimitError
+from openai import InternalServerError, RateLimitError
 from openai.types.chat import ChatCompletionMessage
 import pytest
 from pydantic import ValidationError
@@ -114,9 +114,10 @@ def test_guardrail_and_raw_isolation(cases):
         Benchmark.model_validate({**report.model_dump(), "execution_mode": "live"})
 
 
-def test_backoff(monkeypatch):
-    response = httpx.Response(429, request=httpx.Request("POST", "https://example.invalid"))
-    error = RateLimitError("quota", response=response, body=None)
+@pytest.mark.parametrize("status,exception", [(429, RateLimitError), (503, InternalServerError)])
+def test_backoff(monkeypatch, status, exception):
+    response = httpx.Response(status, request=httpx.Request("POST", "https://example.invalid"))
+    error = exception("temporarily unavailable", response=response, body=None)
     create = AsyncMock(side_effect=[error, error, error, "ok"])
     clock = 0.
     async def advance(seconds):

@@ -57,10 +57,10 @@ try {
   const click = (name) => page.getByRole('button', { name, exact: true }).click({ timeout: 30000 })
   await click('Orbit')
   await click('Follow')
-  await page.getByLabel('Sample').selectOption('nuclear_rtg')
+  await page.getByLabel('Build module or crop').selectOption('nuclear_rtg')
   await click('Deploy')
   await page.getByText('OPERATIONAL', { exact: true }).waitFor()
-  await page.getByLabel('Sample').selectOption('dwarf_potato')
+  await page.getByLabel('Build module or crop').selectOption('dwarf_potato')
   await click('Plant')
   await page
     .locator('.note')
@@ -78,6 +78,10 @@ try {
   if (process.env.FULL_ROUTE) {
     await page.getByText('Survey site reached').waitFor({ timeout: 300000 })
     console.log('Arrived', await page.locator('small').innerText())
+    for (const label of ['Build pressurized dome', 'Deploy ice drill', 'Install hydroponics', 'Plant dwarf potato'])
+      await click(label)
+    await page.getByText('Your first crop is growing').waitFor()
+    await snap('outpost')
   }
   const selector = page.getByLabel('World', { exact: true })
   for (const id of (

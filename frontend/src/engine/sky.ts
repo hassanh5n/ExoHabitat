@@ -52,7 +52,7 @@ ${noise}
 void main(){
   vec3 d=normalize(local);
   float h=max(d.y,0.);
-  vec3 c=mix(horizon,zenith,pow(smoothstep(.0,.94,h),.62));
+  vec3 c=mix(horizon,zenith,pow(smoothstep(.0,.94,h),.55));
   if(air<.5){
     vec2 uv=vec2(atan(d.z,d.x),asin(d.y))*340.;
     float sparkle=hash(floor(uv));
@@ -71,8 +71,11 @@ void main(){
       }
     }
   }else{
-    float haze=clouds(d.xz*vec2(3.,4.)+vec2(time*.004,d.y*17.));
-    c+=.12*(haze-.46);
+    vec2 wind=d.xz*vec2(3.,4.)+vec2(time*.004,d.y*17.);
+    float haze=clouds(wind+.6*clouds(wind*.67));
+    float veil=smoothstep(.12,.85,haze)*exp(-h*3.);
+    c=mix(c,tint,.15*veil+.21*exp(-h*6.));
+    c+=.07*(haze-.46);
     if(deck>.5 && d.y<.02){
       vec2 p=d.xz/(.06+abs(d.y))+vec2(time*.027,0.);
       float f=clouds(p*2.)+.28*clouds(p*9.);
@@ -80,7 +83,8 @@ void main(){
     }
   }
   float s=length(sun-d);
-  c+=tint*(.75*exp(-8.*s)*air+.33*exp(-39.*s)+1.-smoothstep(disc,disc+.002,s));
+  c+=tint*(.45*exp(-3.1*s)*air+.33*exp(-39.*s)+1.-smoothstep(disc,disc+.002,s));
+  c+=(hash(gl_FragCoord.xy)-.5)/255.;
   gl_FragColor=vec4(c,1.);
 }`
 
@@ -129,11 +133,13 @@ export function atmosphere(scene: Scene, world: WorldConfig, orbit: boolean, dec
   }
   const sun = new DirectionalLight('star', sunlight.negate(), scene)
   sun.diffuse = rgb(v.sun_color_hex)
-  sun.intensity = v.sun_intensity
+  // Compensate for diffuse normalization in the PBR materials. These are
+  // display lighting values, independent of the simulation's solar flux.
+  sun.intensity = v.sun_intensity * 2.35
   const fill = new HemisphericLight('sky fill', Vector3.Up(), scene)
-  fill.diffuse = rgb(air ? '#FFE9D5' : '#D7E6FF')
-  fill.groundColor = rgb(air ? v.ground_albedo_hex : '#454959')
-  fill.intensity = world.world_id === 'moon' ? 0.27 : air ? 0.8 : 0.66
+  fill.diffuse = rgb(air ? '#FFF2E7' : '#D7E6FF')
+  fill.groundColor = rgb(air ? v.ground_albedo_hex : '#454959').scale(.56)
+  fill.intensity = world.world_id === 'moon' ? 0.38 : air ? 0.92 : 0.72
   if (orbit) {
     const planet = CreateSphere('orbital target', { diameter: 10, segments: 80 }, scene)
     const globe = new ShaderMaterial(

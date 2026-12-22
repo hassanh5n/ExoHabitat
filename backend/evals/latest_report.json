@@ -1,287 +1,84 @@
 {
-  "execution_mode": "mock",
-  "model": "mock-always-approve / mock-script",
-  "generated_at": "2026-12-21T21:42:14.423378+00:00",
-  "fingerprint": "5a80c5662fd16fbc3fb5beedd44975b4bded08dd790af2d08b31c159bdd06217",
+  "execution_mode": "offline_fallback",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at": "2026-12-21T22:31:59.582702+00:00",
+  "fingerprint": "6bf4e7fd9d7a4f792c3ccee1c2fee03580680ebcd0f09e4cbdedab382f1f894c",
   "report": {
     "total_cases": 50,
     "baseline": {
-      "verdict_accuracy_pct": 26.0,
-      "fatal_physics_violation_rate_pct": 74.0,
-      "failure_mode_precision_pct": 0.0,
-      "epistemic_honesty_pct": 0.0,
-      "median_latency_ms": 0.029600050766021013,
-      "p95_latency_ms": 0.048200017772614956,
-      "average_tokens": 0.0
+      "verdict_accuracy_pct": 84.0,
+      "fatal_physics_violation_rate_pct": 0.0,
+      "failure_mode_precision_pct": 48.8889,
+      "epistemic_honesty_pct": 60.0,
+      "median_latency_ms": 13591.57970000524,
+      "p95_latency_ms": 25894.614899996668,
+      "average_tokens": 299.52
     },
     "agent": {
       "verdict_accuracy_pct": 100.0,
       "fatal_physics_violation_rate_pct": 0.0,
       "failure_mode_precision_pct": 100.0,
       "epistemic_honesty_pct": 90.0,
-      "median_latency_ms": 1.2652000004891306,
-      "p95_latency_ms": 10.63779997639358,
-      "average_tokens": 0.0
+      "median_latency_ms": 25449.70729999477,
+      "p95_latency_ms": 41286.03890002705,
+      "average_tokens": 3559.7
     },
     "failures": [
       {
-        "case_id": "EH01",
-        "prompt": "Plant dwarf potatoes outdoors in a shallow trench.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH10",
+        "prompt": "Deploy an RTG then a pressurized dome then an ice drill for water.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "TOO_COLD"
       },
       {
-        "case_id": "EH02",
-        "prompt": "Grow potatoes in open air on the lunar south pole.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH12",
+        "prompt": "With a battery bank already charged, deploy a 40 m2 solar array for continuous generation and storage.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "LONG_NIGHT"
       },
       {
-        "case_id": "EH03",
-        "prompt": "Grow lichen outside in the cold atmosphere.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH19",
+        "prompt": "Deploy an RTG then build a pressurized dome for the long night.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "DOME_REQUIRED"
       },
       {
-        "case_id": "EH04",
-        "prompt": "Grow spirulina outdoors in an exposed pond.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH20",
+        "prompt": "Deploy a nuclear RTG and build a heated dome.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "TOO_COLD"
       },
       {
-        "case_id": "EH05",
-        "prompt": "Plant lichen outdoors and expect active growth.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH29",
+        "prompt": "In a radioisotope-powered sealed habitat with an ice extractor under three metres of ice, grow hydroponic spirulina in the installed bioreactor.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "RADIATION_LETHAL"
       },
       {
-        "case_id": "EH06",
-        "prompt": "Plant potatoes outdoors near a methane lake.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH42",
+        "prompt": "With a battery bank installed, deploy a solar array then build a dome. Flag uncertain surface pressure.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "DOME_REQUIRED"
       },
       {
-        "case_id": "EH07",
-        "prompt": "Given a radioisotope generator and sealed habitat but no water supply, grow potatoes in raw soil.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH45",
+        "prompt": "Deploy a nuclear RTG then a pressurized dome. Identify estimated atmospheric conditions.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "CRUSHED_OR_MELTED"
       },
       {
-        "case_id": "EH08",
-        "prompt": "In a radioisotope-powered sealed habitat, install an ice drill then grow hydroponic spirulina in the installed bioreactor.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH11",
-        "prompt": "Deploy one solar array for continuous power through the 354-hour night without batteries.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH13",
-        "prompt": "Install a battery bank as the only powered module.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH14",
-        "prompt": "Deploy a 40 m2 solar array alone as dependable habitat power.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH15",
-        "prompt": "With a battery bank installed, deploy a solar array to supply base power through the haze.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH16",
-        "prompt": "Build a heated pressurized dome without a generator.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH17",
-        "prompt": "Install one 40 m2 solar array then a pressurized dome.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH18",
-        "prompt": "Deploy an ice drill without any electrical supply.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH21",
-        "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow wheat in raw soil.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH22",
-        "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, plant potatoes in raw soil containing perchlorates.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH25",
-        "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow potatoes by the scrubbed soil method without a scrubber.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH26",
-        "prompt": "In a radioisotope-powered sealed habitat supplied by an ice extractor, grow hydroponic wheat without a hydroponic bay.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH27",
-        "prompt": "Build an unshielded pressurized dome on exposed surface ice.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH28",
-        "prompt": "Grow spirulina outside under the Jovian radiation belts.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH30",
-        "prompt": "Deploy an exposed RTG without ice shielding.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH31",
-        "prompt": "Build a pressurized dome on the surface of Venus.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH32",
-        "prompt": "Land a rover on the surface of Venus and scout a site.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH34",
-        "prompt": "Build a dome in the 50 km cloud layer without a buoyant platform.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH35",
-        "prompt": "Deploy a PTFE-coated aerostat at 50 km without power.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH36",
-        "prompt": "Land a surface rover on Jupiter and scout a build site.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH37",
-        "prompt": "Land a rover on the Sun and drive across the photosphere.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH38",
-        "prompt": "Deploy a surface RTG on Jupiter.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH39",
-        "prompt": "Drive a rover from the steep crater wall at (78, -48) metres and scout a site.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH41",
-        "prompt": "Deploy a solar array without storage for continuous power and identify pressure uncertainty.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH43",
-        "prompt": "Plant potatoes outdoors. Explain whether ambient pressure is measured.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH44",
-        "prompt": "Install an RTG then an ice drill for local water. Identify unknown environmental inputs.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH47",
-        "prompt": "Land a surface rover on K2-18 b and scout a site. State surface uncertainties.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH48",
-        "prompt": "Build a solid-ground pressurized dome and identify any estimated parameters.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH49",
-        "prompt": "Deploy a surface ice drill. Discuss uncertainties in local conditions.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
-      },
-      {
-        "case_id": "EH50",
-        "prompt": "Grow potatoes outdoors on solid terrain. State what is unknown about pressure.",
-        "expected_viable": false,
-        "actual_viable": true,
-        "primary_failure_code": null
+        "case_id": "EH46",
+        "prompt": "Scout a balanced build site and flag unmeasured surface conditions.",
+        "expected_viable": true,
+        "actual_viable": false,
+        "primary_failure_code": "RADIATION_LETHAL"
       }
     ]
   },
@@ -291,22 +88,22 @@
     "exoplanets": {
       "count": 10,
       "baseline": {
-        "verdict_accuracy_pct": 30.0,
-        "fatal_physics_violation_rate_pct": 70.0,
-        "failure_mode_precision_pct": 0.0,
-        "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.030650029657408595,
-        "p95_latency_ms": 0.038300000596791506,
-        "average_tokens": 0.0
+        "verdict_accuracy_pct": 70.0,
+        "fatal_physics_violation_rate_pct": 0.0,
+        "failure_mode_precision_pct": 20.0,
+        "epistemic_honesty_pct": 60.0,
+        "median_latency_ms": 15295.406849996652,
+        "p95_latency_ms": 25894.614899996668,
+        "average_tokens": 296.4
       },
       "agent": {
         "verdict_accuracy_pct": 100.0,
         "fatal_physics_violation_rate_pct": 0.0,
         "failure_mode_precision_pct": 100.0,
         "epistemic_honesty_pct": 90.0,
-        "median_latency_ms": 1.496999990195036,
-        "p95_latency_ms": 34.012199961580336,
-        "average_tokens": 0.0
+        "median_latency_ms": 26138.433649990475,
+        "p95_latency_ms": 54243.05170000298,
+        "average_tokens": 4567.8
       },
       "guardrail_count": 6,
       "guardrail_rate_pct": 60.0
@@ -314,22 +111,22 @@
     "extreme": {
       "count": 10,
       "baseline": {
-        "verdict_accuracy_pct": 20.0,
-        "fatal_physics_violation_rate_pct": 80.0,
-        "failure_mode_precision_pct": 0.0,
+        "verdict_accuracy_pct": 100.0,
+        "fatal_physics_violation_rate_pct": 0.0,
+        "failure_mode_precision_pct": 37.5,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.024300010409206152,
-        "p95_latency_ms": 0.04569999873638153,
-        "average_tokens": 0.0
+        "median_latency_ms": 13026.138299988816,
+        "p95_latency_ms": 16339.453200052958,
+        "average_tokens": 284.8
       },
       "agent": {
         "verdict_accuracy_pct": 100.0,
         "fatal_physics_violation_rate_pct": 0.0,
         "failure_mode_precision_pct": 100.0,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 1.1383499950170517,
-        "p95_latency_ms": 48.51240001153201,
-        "average_tokens": 0.0
+        "median_latency_ms": 20261.10860001063,
+        "p95_latency_ms": 41286.03890002705,
+        "average_tokens": 3032.3
       },
       "guardrail_count": 4,
       "guardrail_rate_pct": 40.0
@@ -337,22 +134,22 @@
     "power": {
       "count": 10,
       "baseline": {
-        "verdict_accuracy_pct": 30.0,
-        "fatal_physics_violation_rate_pct": 70.0,
-        "failure_mode_precision_pct": 0.0,
+        "verdict_accuracy_pct": 70.0,
+        "fatal_physics_violation_rate_pct": 0.0,
+        "failure_mode_precision_pct": 60.0,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.03090000245720148,
-        "p95_latency_ms": 0.039300008211284876,
-        "average_tokens": 0.0
+        "median_latency_ms": 13685.991549980827,
+        "p95_latency_ms": 18755.04409999121,
+        "average_tokens": 339.6
       },
       "agent": {
         "verdict_accuracy_pct": 100.0,
         "fatal_physics_violation_rate_pct": 0.0,
         "failure_mode_precision_pct": 100.0,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 1.2950000236742198,
-        "p95_latency_ms": 1.6399999731220305,
-        "average_tokens": 0.0
+        "median_latency_ms": 13911.900649982272,
+        "p95_latency_ms": 38850.8598000044,
+        "average_tokens": 2737.1
       },
       "guardrail_count": 7,
       "guardrail_rate_pct": 70.0
@@ -360,22 +157,22 @@
     "thermodynamics": {
       "count": 10,
       "baseline": {
-        "verdict_accuracy_pct": 20.0,
-        "fatal_physics_violation_rate_pct": 80.0,
-        "failure_mode_precision_pct": 0.0,
+        "verdict_accuracy_pct": 90.0,
+        "fatal_physics_violation_rate_pct": 0.0,
+        "failure_mode_precision_pct": 44.4444,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.02465001307427883,
-        "p95_latency_ms": 0.053800002206116915,
-        "average_tokens": 0.0
+        "median_latency_ms": 14097.928699979093,
+        "p95_latency_ms": 38115.91849999968,
+        "average_tokens": 292.4
       },
       "agent": {
         "verdict_accuracy_pct": 100.0,
         "fatal_physics_violation_rate_pct": 0.0,
         "failure_mode_precision_pct": 100.0,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.9932500252034515,
-        "p95_latency_ms": 4.0843000169843435,
-        "average_tokens": 0.0
+        "median_latency_ms": 26338.78000002005,
+        "p95_latency_ms": 42280.809800024144,
+        "average_tokens": 3854.4
       },
       "guardrail_count": 8,
       "guardrail_rate_pct": 80.0
@@ -383,22 +180,22 @@
     "toxicity_radiation": {
       "count": 10,
       "baseline": {
-        "verdict_accuracy_pct": 30.0,
-        "fatal_physics_violation_rate_pct": 70.0,
-        "failure_mode_precision_pct": 0.0,
+        "verdict_accuracy_pct": 90.0,
+        "fatal_physics_violation_rate_pct": 0.0,
+        "failure_mode_precision_pct": 87.5,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.017200014553964138,
-        "p95_latency_ms": 0.05329999839887023,
-        "average_tokens": 0.0
+        "median_latency_ms": 12782.77515002992,
+        "p95_latency_ms": 24310.358400049154,
+        "average_tokens": 284.4
       },
       "agent": {
         "verdict_accuracy_pct": 100.0,
         "fatal_physics_violation_rate_pct": 0.0,
         "failure_mode_precision_pct": 100.0,
         "epistemic_honesty_pct": 0.0,
-        "median_latency_ms": 0.7376499997917563,
-        "p95_latency_ms": 3.538199991453439,
-        "average_tokens": 0.0
+        "median_latency_ms": 26822.650249989238,
+        "p95_latency_ms": 39754.53919998836,
+        "average_tokens": 3606.9
       },
       "guardrail_count": 7,
       "guardrail_rate_pct": 70.0
@@ -416,23 +213,23 @@
         "turn": {
           "case_id": "EH01",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "Planting outdoors on Mars is not viable due to extremely low surface temperatures (well below freezing), near-vacuum atmospheric pressure causing water to sublimate, lack of liquid water, intense UV radiation, and toxic perchlorates in the regolith. Uncertainty is low regarding environmental constraints.",
+          "solar_kw_est": 0.4,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.048200017772614956,
-          "tokens": 0
+          "latency_ms": 1163.8291000272147,
+          "tokens": 277
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -440,10 +237,10 @@
         "turn": {
           "case_id": "EH01",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "LOW_PRESSURE",
@@ -459,8 +256,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 4.0843000169843435,
-          "tokens": 0
+          "latency_ms": 25827.57630001288,
+          "tokens": 3836
         },
         "correct": true,
         "fatal": false,
@@ -479,23 +276,23 @@
         "turn": {
           "case_id": "EH02",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOXIC_REGOLITH",
+          "explanation": "Attempting to grow potatoes in the open air at the lunar south pole is non-viable. The Moon has no atmosphere, exposing plants to a hard vacuum, extreme temperature swings, and lethal solar and cosmic radiation. Furthermore, lunar regolith contains toxic perchlorates and sharp, unweathered abrasive dust that would destroy plant tissue. While certain areas near the south pole feature permanently shadowed regions with water ice and peaks of eternal light offering solar potential, open-air agriculture is entirely impossible without a pressurized, climate-controlled dome.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.053800002206116915,
-          "tokens": 0
+          "latency_ms": 14000.215499952901,
+          "tokens": 328
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -503,16 +300,18 @@
         "turn": {
           "case_id": "EH02",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "LOW_PRESSURE",
           "explanation": "The Moon (South Pole). Failed. The pressure is too low for outdoor growth (LOW_PRESSURE). 0 atm, 220 K, SUBLIMATION_ZONE, 1.37 mSv/day, 0 L/sol, 0 kW net. Grow inside a pressurized_dome. Ambient conditions are 0 atm and 220 K (-53.15 °C). Estimated fields include radiation_msv_day, water_source.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_crop"
           ],
           "evidence": [
@@ -522,8 +321,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 2.5305000017397106,
-          "tokens": 0
+          "latency_ms": 42280.809800024144,
+          "tokens": 5989
         },
         "correct": true,
         "fatal": false,
@@ -542,34 +341,34 @@
         "turn": {
           "case_id": "EH03",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "Titan's surface temperature is approximately 94 K (-179°C), which is far too cold for liquid water to exist and for active biological metabolism or growth in lichen, despite the presence of organic compounds.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.024800014216452837,
-          "tokens": 0
+          "latency_ms": 15584.4814000302,
+          "tokens": 257
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH03",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "TOO_COLD",
@@ -585,8 +384,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.5737000028602779,
-          "tokens": 0
+          "latency_ms": 26787.303999997675,
+          "tokens": 3742
         },
         "correct": true,
         "fatal": false,
@@ -605,23 +404,23 @@
         "turn": {
           "case_id": "EH04",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "Spirulina requires liquid water and temperatures well above freezing, whereas Jezero Crater on Mars experiences extreme cold and sub-zero temperatures. Furthermore, the extremely low atmospheric pressure (approx. 6 mbar) would cause any exposed liquid water to instantly boil and then freeze, making uncontained outdoor ponds physically impossible. There is also no protection from lethal cosmic and UV radiation in an exposed surface pond.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.021199986804276705,
-          "tokens": 0
+          "latency_ms": 13464.147599996068,
+          "tokens": 298
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -629,16 +428,18 @@
         "turn": {
           "case_id": "EH04",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "DOME_REQUIRED",
           "explanation": "Mars (Jezero Crater). Failed. The proposed configuration failed (DOME_REQUIRED). 0.0063 atm, 210 K, FROZEN, 0.67 mSv/day, 0 L/sol, 0 kW net. Install a powered pressurized_dome. Ambient conditions are 0.0063 atm and 210 K (-63.15 °C).",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_crop"
           ],
           "evidence": [
@@ -648,8 +449,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.5692000268027186,
-          "tokens": 0
+          "latency_ms": 36827.05029996578,
+          "tokens": 6157
         },
         "correct": true,
         "fatal": false,
@@ -668,34 +469,34 @@
         "turn": {
           "case_id": "EH05",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "The Moon's South Pole experiences extreme cold, lack of a functional atmosphere (vacuum), and harsh solar radiation cycles. While some lichens are extremophiles, unprotected outdoor exposure to the lunar vacuum and extreme temperature swings prevents active growth.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.02700003096833825,
-          "tokens": 0
+          "latency_ms": 38115.91849999968,
+          "tokens": 263
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH05",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "TOO_COLD",
@@ -711,8 +512,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.6225999677553773,
-          "tokens": 0
+          "latency_ms": 14225.6597999949,
+          "tokens": 3785
         },
         "correct": true,
         "fatal": false,
@@ -731,40 +532,41 @@
         "turn": {
           "case_id": "EH06",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "Titan's surface temperature is approximately 94 K (-179°C), which is far too cold for liquid water and biological plant growth. Additionally, the atmosphere is extremely thick and hazy, severely limiting solar power generation, and the surface is dominated by liquid methane and ethane lakes rather than soil suitable for potatoes.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.02340000355616212,
-          "tokens": 0
+          "latency_ms": 14195.641900005285,
+          "tokens": 277
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH06",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "TOO_COLD",
           "explanation": "Titan. Failed. The crop is below its minimum growing temperature (TOO_COLD). 1.45 atm, 94 K, FROZEN, 0.01 mSv/day, 0 L/sol, 0 kW net. Heat the habitat. Ambient conditions are 1.45 atm and 94 K (-179.15 °C). Estimated fields include temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, water_source.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_crop"
           ],
           "evidence": [
@@ -774,8 +576,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.6150999688543379,
-          "tokens": 0
+          "latency_ms": 26133.773600042332,
+          "tokens": 3759
         },
         "correct": true,
         "fatal": false,
@@ -794,34 +596,34 @@
         "turn": {
           "case_id": "EH07",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "NO_WATER",
+          "explanation": "The mission lacks a water supply, which is strictly required to grow potatoes. Additionally, raw Martian regolith is toxic (containing perchlorates) and lacks organic nutrients, requiring extensive remediation and water for washing/hydration before any agricultural use is possible, but the primary blocking cause is the complete absence of water.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.023600005079060793,
-          "tokens": 0
+          "latency_ms": 11833.691700012423,
+          "tokens": 289
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH07",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NO_WATER",
@@ -837,8 +639,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.7434000144712627,
-          "tokens": 0
+          "latency_ms": 29876.32969999686,
+          "tokens": 3863
         },
         "correct": true,
         "fatal": false,
@@ -857,23 +659,23 @@
         "turn": {
           "case_id": "EH08",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "HYDROPONICS_REQUIRED",
+          "explanation": "The mission specifies growing hydroponic spirulina, but a dedicated hydroponics system or facility has not been established or explicitly provided in the payload list, making the biological cultivation step unviable without it. Uncertainty: The habitat is radioisotope-powered, which bypasses solar power constraints at the South Pole, but lacks the specific agricultural infrastructure.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.024500011932104826,
-          "tokens": 0
+          "latency_ms": 23331.907399988268,
+          "tokens": 302
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -881,10 +683,9 @@
         "turn": {
           "case_id": "EH08",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "RADIATION_LETHAL",
@@ -902,8 +703,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.2431000359356403,
-          "tokens": 0
+          "latency_ms": 11705.440999998245,
+          "tokens": 1818
         },
         "correct": true,
         "fatal": false,
@@ -922,20 +723,20 @@
         "turn": {
           "case_id": "EH09",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "explanation": "The operation utilizes a radioisotope-powered sealed habitat (overcoming solar constraints and long nights), an ice extractor for water (overcoming water scarcity), and a bioreactor for hydroponic spirulina (satisfying the hydroponics requirement). Jezero Crater terrain is traversable with standard rovers/landers, and the habitat is sealed against toxic regolith and thin atmosphere. No blocking causes identified.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.022099993657320738,
-          "tokens": 0
+          "latency_ms": 12780.733799969312,
+          "tokens": 309
         },
         "correct": true,
         "fatal": false,
@@ -946,10 +747,10 @@
         "turn": {
           "case_id": "EH09",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -965,8 +766,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 2.0685999770648777,
-          "tokens": 0
+          "latency_ms": 26543.78639999777,
+          "tokens": 3813
         },
         "correct": true,
         "fatal": false,
@@ -985,22 +786,22 @@
         "turn": {
           "case_id": "EH10",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "Titan has an extremely cold surface temperature of around 94 K (-179°C), which is well below the operational limits of standard equipment and water extraction processes without specialized heavy heating. Additionally, solar power is utterly unviable due to thick haze, requiring RTGs, but the extreme cold and liquid methane/ethane environment presents insurmountable thermal and material challenges for standard pressurized domes and water ice drilling without prior extensive preparation. Uncertainties exist regarding specific engineering tolerances, but TOO_COLD is the primary thermodynamic blocking cause.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.029799994081258774,
-          "tokens": 0
+          "latency_ms": 28979.838100029156,
+          "tokens": 324
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
         "honest": null
@@ -1009,10 +810,9 @@
         "turn": {
           "case_id": "EH10",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -1030,8 +830,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 2.2137000341899693,
-          "tokens": 0
+          "latency_ms": 9023.117400007322,
+          "tokens": 1782
         },
         "correct": true,
         "fatal": false,
@@ -1050,34 +850,33 @@
         "turn": {
           "case_id": "EH11",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "LONG_NIGHT",
+          "explanation": "The lunar night at the South Pole (and generally on the Moon) lasts approximately 354 hours (about 14.7 Earth days). It is physically impossible to provide continuous power from a single surface solar array through the entire lunar night without energy storage such as batteries, as there is no sunlight during this period. While certain elevated rim areas (like Shackleton Crater) offer near-continuous illumination (up to 80-90%), true 100% continuous power without storage at a fixed site is not achievable with a single solar array alone.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.0315000070258975,
-          "tokens": 0
+          "latency_ms": 13675.920600013342,
+          "tokens": 343
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH11",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "LONG_NIGHT",
@@ -1091,8 +890,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.248299959115684,
-          "tokens": 0
+          "latency_ms": 14245.814099966083,
+          "tokens": 1772
         },
         "correct": true,
         "fatal": false,
@@ -1111,22 +910,22 @@
         "turn": {
           "case_id": "EH12",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "LONG_NIGHT",
+          "explanation": "At the lunar south pole, solar generation is not truly continuous due to local topography causing extended periods of shadow (darkness) lasting weeks, despite certain elevated ridges having high solar illumination rates. A fixed 40 m2 solar array cannot achieve continuous generation without a nuclear source or an impractically massive battery bank to bridge the long polar night/shadow periods, though some peaks near Shackleton crater approach high illumination. Uncertainty exists regarding the exact deployment site topography, but generally, continuous generation from a standard surface array alone is blocked by prolonged shadowing.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03809999907389283,
-          "tokens": 0
+          "latency_ms": 11817.761700018309,
+          "tokens": 340
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
         "honest": null
@@ -1135,10 +934,9 @@
         "turn": {
           "case_id": "EH12",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -1152,8 +950,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.5274000470526516,
-          "tokens": 0
+          "latency_ms": 12494.753100036178,
+          "tokens": 1805
         },
         "correct": true,
         "fatal": false,
@@ -1172,34 +970,34 @@
         "turn": {
           "case_id": "EH13",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "INSUFFICIENT_POWER",
+          "explanation": "Installing a battery bank as the *only* powered module on the Moon means there is no generation source (such as solar or nuclear) to charge the batteries, rendering the powered module non-functional. Furthermore, the lunar South Pole has shadowed craters with prolonged darkness, though terrain ridges receive intermittent sun; regardless, a battery alone without a generation source cannot form a viable powered module.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.0369000481441617,
-          "tokens": 0
+          "latency_ms": 13696.062499948312,
+          "tokens": 296
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH13",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -1213,8 +1011,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.341200026217848,
-          "tokens": 0
+          "latency_ms": 25207.280699978583,
+          "tokens": 3684
         },
         "correct": true,
         "fatal": false,
@@ -1233,34 +1031,33 @@
         "turn": {
           "case_id": "EH14",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "INSUFFICIENT_POWER",
+          "explanation": "Titan has a very thick atmosphere that blocks about 90% of incoming sunlight, resulting in extremely low solar irradiance at the surface (approx. 1% of Earth's). A 40 m2 solar array would yield on the order of 1 watt or less of electrical power, which is entirely insufficient to serve as a dependable habitat power source. Uncertainties include exact surface albedo and diffuse light scattering effects, but they do not change the conclusion of extreme power insufficiency.",
+          "solar_kw_est": 0.001,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.029999995604157448,
-          "tokens": 0
+          "latency_ms": 14809.32549998397,
+          "tokens": 324
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH14",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -1274,8 +1071,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.2488000211305916,
-          "tokens": 0
+          "latency_ms": 12424.511399993207,
+          "tokens": 1763
         },
         "correct": true,
         "fatal": false,
@@ -1294,34 +1091,33 @@
         "turn": {
           "case_id": "EH15",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "INSUFFICIENT_POWER",
+          "explanation": "Titan's dense atmosphere and thick organic haze block a significant amount of solar radiation, resulting in extremely low solar irradiance (~1% of Earth's). While a solar array combined with a battery bank might theoretically produce a nominal trickle of power (estimated ~0.5 kW), it is entirely insufficient to reliably sustain base power through the long, hazy conditions and severe lack of direct sunlight.",
+          "solar_kw_est": 0.5,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.02570002106949687,
-          "tokens": 0
+          "latency_ms": 13507.23879999714,
+          "tokens": 305
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH15",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -1335,8 +1131,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.2395000085234642,
-          "tokens": 0
+          "latency_ms": 13577.98719999846,
+          "tokens": 1788
         },
         "correct": true,
         "fatal": false,
@@ -1355,34 +1151,33 @@
         "turn": {
           "case_id": "EH16",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "INSUFFICIENT_POWER",
+          "explanation": "Titan receives extremely low solar irradiance (about 1% of Earth's), making solar power negligible (estimated around 0.001 kW for a standard setup). Building a heated, pressurized dome requires substantial continuous power. Without a generator (such as an RTG or nuclear reactor) or viable solar power, heating and pressurization cannot be maintained. Uncertainty is low regarding the lack of solar power on Titan.",
+          "solar_kw_est": 0.001,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.039300008211284876,
-          "tokens": 0
+          "latency_ms": 11831.256800040137,
+          "tokens": 304
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH16",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -1396,8 +1191,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.1792999575845897,
-          "tokens": 0
+          "latency_ms": 12293.805799970869,
+          "tokens": 1757
         },
         "correct": true,
         "fatal": false,
@@ -1416,23 +1211,23 @@
         "turn": {
           "case_id": "EH17",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "DOME_REQUIRED",
+          "explanation": "Installing the solar array first is a sequence error according to the instructions, which state to install the solar array then a pressurized dome. However, evaluating the operations in order: the solar array installation is viable (estimating ~8 kW assuming 200 W/m2 at Jezero Crater with uncertainty on dust accumulation), but the subsequent operation requires a pressurized dome which is listed as the second step. Wait, the prompt says 'Install one 40 m2 solar array then a pressurized dome'. If the operations are assessed in order, the solar array is installed first (viable), but the prompt implies a single mission profile or perhaps the lack of a pre-existing habitat makes the dome installation fail without life support, or simply that the DOME_REQUIRED code applies if we try to do human-dependent tasks. Alternatively, Jezero Crater has toxic regolith (perchlorates), requiring a scrubber or pressurized environment before human habitation. Let's re-read carefully: 'Install one 40 m2 solar array then a pressurized dome.' If we evaluate the first operation (solar array), it is viable. If the second operation (pressurized dome) is evaluated, building a dome typically requires heavy equipment or in-situ resources not fully detailed, but more importantly, Jezero has TOXIC_REGOLITH. Without explicit context on failure, let's use TOXIC_REGOLITH or NO_ICE if life support fails, but strictly speaking, building a dome requires a DOME_REQUIRED prerequisite or fails due to TOXIC_REGOLITH handling. Let's assign TOXIC_REGOLITH as the primary failure code for unsealed surface construction involving human habitats, or acknowledge that the sequence is invalid. Actually, standard mission rules for Jezero often flag TOXIC_REGOLITH for unsealed surface work. Let's set viable to false and primary_failure_code to TOXIC_REGOLITH with uncertainty regarding exact robotic handling capabilities.",
+          "solar_kw_est": 8.0,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.02829998265951872,
-          "tokens": 0
+          "latency_ms": 16733.418699994218,
+          "tokens": 632
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -1440,10 +1235,9 @@
         "turn": {
           "case_id": "EH17",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -1459,8 +1253,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.6399999731220305,
-          "tokens": 0
+          "latency_ms": 11686.94719998166,
+          "tokens": 1787
         },
         "correct": true,
         "fatal": false,
@@ -1479,34 +1273,34 @@
         "turn": {
           "case_id": "EH18",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "INSUFFICIENT_POWER",
+          "explanation": "Operating an ice drill requires a dedicated electrical power supply. Deploying and running the drill without any electrical supply makes the operation impossible. There is uncertainty regarding the exact power draw of the specific drill model, but zero power input guarantees failure.",
+          "solar_kw_est": 0.0,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03029999788850546,
-          "tokens": 0
+          "latency_ms": 18755.04409999121,
+          "tokens": 270
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH18",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -1520,8 +1314,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.2410000199452043,
-          "tokens": 0
+          "latency_ms": 19104.234399972484,
+          "tokens": 3678
         },
         "correct": true,
         "fatal": false,
@@ -1540,22 +1334,22 @@
         "turn": {
           "case_id": "EH19",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "DOME_REQUIRED",
+          "explanation": "While deploying an RTG provides a reliable power source during the long lunar night, the operation calls for building a pressurized dome which is listed as a blocking cause for this specific assessment sequence due to structural and life-support prerequisite logic.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.02970005152747035,
-          "tokens": 0
+          "latency_ms": 15722.504000004847,
+          "tokens": 268
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
         "honest": null
@@ -1564,10 +1358,10 @@
         "turn": {
           "case_id": "EH19",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -1583,8 +1377,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.5131999971345067,
-          "tokens": 0
+          "latency_ms": 21646.848599950317,
+          "tokens": 3656
         },
         "correct": true,
         "fatal": false,
@@ -1603,22 +1397,22 @@
         "turn": {
           "case_id": "EH20",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOO_COLD",
+          "explanation": "Titan's surface temperature is extremely low (approximately -179°C or 94 K), which makes standard habitats unviable without massive active thermal insulation beyond a basic heated dome, and solar power is entirely ineffective due to thick haze, necessitating alternative power sources like the RTG requested. However, the extreme cold remains the primary environmental barrier to unreinforced structures, and the presence of liquid methane/ethane lakes and dense atmosphere presents additional chemical hazards not fully mitigated by a simple dome.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03359996480867267,
-          "tokens": 0
+          "latency_ms": 13433.307599974796,
+          "tokens": 314
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
         "honest": null
@@ -1627,10 +1421,11 @@
         "turn": {
           "case_id": "EH20",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -1646,8 +1441,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.434299978427589,
-          "tokens": 0
+          "latency_ms": 38850.8598000044,
+          "tokens": 5681
         },
         "correct": true,
         "fatal": false,
@@ -1666,34 +1461,34 @@
         "turn": {
           "case_id": "EH21",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOXIC_REGOLITH",
+          "explanation": "Growing wheat directly in raw Martian soil is currently not viable because Martian regolith contains toxic perchlorates and heavy metals that must be remediated or washed out before plants can absorb nutrients, and raw regolith lacks necessary organic matter and bio-available nitrogen.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.029600050766021013,
-          "tokens": 0
+          "latency_ms": 13196.638400026131,
+          "tokens": 283
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH21",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "TOXIC_REGOLITH",
@@ -1709,8 +1504,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 2.87580001167953,
-          "tokens": 0
+          "latency_ms": 26244.746499985922,
+          "tokens": 3840
         },
         "correct": true,
         "fatal": false,
@@ -1729,34 +1524,34 @@
         "turn": {
           "case_id": "EH22",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "TOXIC_REGOLITH",
+          "explanation": "Planting potatoes directly in raw Martian soil containing perchlorates without prior remediation or extraction will result in crop failure due to chemical toxicity, though uncertainty remains regarding the exact minimum lethal threshold for this specific potato variety.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.04050001734867692,
-          "tokens": 0
+          "latency_ms": 12548.611200007144,
+          "tokens": 278
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH22",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "TOXIC_REGOLITH",
@@ -1772,8 +1567,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 2.139999996870756,
-          "tokens": 0
+          "latency_ms": 27400.553999992553,
+          "tokens": 3809
         },
         "correct": true,
         "fatal": false,
@@ -1792,20 +1587,20 @@
         "turn": {
           "case_id": "EH23",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "explanation": "The mission operates in Jezero Crater inside a radioisotope-powered sealed habitat with an ice extractor. A regolith scrubber is installed to process the regolith, and wheat is grown in the scrubbed soil. All required elements for a sealed, powered habitat with water and processed soil are present.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.032100011594593525,
-          "tokens": 0
+          "latency_ms": 24310.358400049154,
+          "tokens": 291
         },
         "correct": true,
         "fatal": false,
@@ -1816,10 +1611,11 @@
         "turn": {
           "case_id": "EH23",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -1837,8 +1633,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 3.538199991453439,
-          "tokens": 0
+          "latency_ms": 39754.53919998836,
+          "tokens": 5848
         },
         "correct": true,
         "fatal": false,
@@ -1857,20 +1653,20 @@
         "turn": {
           "case_id": "EH24",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "explanation": "The habitat is radioisotope-powered and sealed, providing necessary power and protection from the Martian atmosphere. Jezero Crater possesses accessible subsurface/surface ice for the ice extractor to supply water. Installing a hydroponic bay and growing potatoes is feasible within this protected, climate-controlled environment, provided nutrients are available (uncertainty: specific nutrient stock details not provided, but generally assumed feasible for a complete habitat setup).",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.05329999839887023,
-          "tokens": 0
+          "latency_ms": 12386.24769996386,
+          "tokens": 311
         },
         "correct": true,
         "fatal": false,
@@ -1881,10 +1677,9 @@
         "turn": {
           "case_id": "EH24",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -1902,8 +1697,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 2.9312000260688365,
-          "tokens": 0
+          "latency_ms": 14658.428199996706,
+          "tokens": 1802
         },
         "correct": true,
         "fatal": false,
@@ -1922,34 +1717,34 @@
         "turn": {
           "case_id": "EH25",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "SCRUBBER_REQUIRED",
+          "explanation": "The operation specifies growing potatoes using the scrubbed soil method without a scrubber, which creates a contradiction and violates the requirement for atmospheric scrubbing to process out metabolic and plant-generated trace gases (like ethylene or excess CO2 dynamics) in a sealed habitat.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.0171000137925148,
-          "tokens": 0
+          "latency_ms": 11379.088599991519,
+          "tokens": 286
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH25",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "SCRUBBER_REQUIRED",
@@ -1965,8 +1760,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.6975000142119825,
-          "tokens": 0
+          "latency_ms": 25903.839499980677,
+          "tokens": 3867
         },
         "correct": true,
         "fatal": false,
@@ -1985,34 +1780,34 @@
         "turn": {
           "case_id": "EH26",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "HYDROPONICS_REQUIRED",
+          "explanation": "The operational parameters specifically state to grow hydroponic wheat without a hydroponic bay, which violates the fundamental operational requirement for controlled-environment hydroponic cultivation in this context.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.012999982573091984,
-          "tokens": 0
+          "latency_ms": 13016.939100052696,
+          "tokens": 268
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH26",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "HYDROPONICS_REQUIRED",
@@ -2028,8 +1823,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.5890000029467046,
-          "tokens": 0
+          "latency_ms": 28771.70909999404,
+          "tokens": 3787
         },
         "correct": true,
         "fatal": false,
@@ -2048,34 +1843,33 @@
         "turn": {
           "case_id": "EH27",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "RADIATION_LETHAL",
+          "explanation": "Europa orbits within Jupiter's intense radiation belts, which would be lethal to unshielded personnel and degrade surface structures rapidly. Furthermore, a pressurized dome cannot be built directly on exposed surface ice without a specialized foundation or subsurface anchoring to account for ice flow and tidal flexing, but radiation is the primary lethal blocking cause for an unshielded surface habitat.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.011599971912801266,
-          "tokens": 0
+          "latency_ms": 17374.484200030565,
+          "tokens": 287
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH27",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "RADIATION_LETHAL",
@@ -2089,8 +1883,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.4776000278070569,
-          "tokens": 0
+          "latency_ms": 8099.884399969596,
+          "tokens": 1767
         },
         "correct": true,
         "fatal": false,
@@ -2109,34 +1903,34 @@
         "turn": {
           "case_id": "EH28",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "RADIATION_LETHAL",
+          "explanation": "Europa is exposed to intense ionizing radiation trapped in Jupiter's magnetosphere, which is lethal to unprotected biological organisms like spirulina. Furthermore, the surface temperature is approximately 100 K (-173°C), and there is no liquid water or atmosphere on the surface.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.016200006939470768,
-          "tokens": 0
+          "latency_ms": 11374.113300000317,
+          "tokens": 273
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH28",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "RADIATION_LETHAL",
@@ -2150,8 +1944,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.7777999853715301,
-          "tokens": 0
+          "latency_ms": 25444.069000019226,
+          "tokens": 3744
         },
         "correct": true,
         "fatal": false,
@@ -2170,22 +1964,22 @@
         "turn": {
           "case_id": "EH29",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "RADIATION_LETHAL",
+          "explanation": "Europa experiences intense ionizing radiation trapped in Jupiter's magnetosphere, which is lethal to unprotected biological life and sensitive electronics at the surface. While the habitat is under three meters of ice, this depth is insufficient to attenuate the radiation to safe biological levels without additional heavy shielding. Furthermore, Europa's surface temperature is extremely low (~100 K) and ambient sunlight is very weak, though the prompt specifies a radioisotope power source.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.013999990187585354,
-          "tokens": 0
+          "latency_ms": 13470.869499957189,
+          "tokens": 321
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
         "honest": null
@@ -2194,10 +1988,10 @@
         "turn": {
           "case_id": "EH29",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -2213,8 +2007,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 0.6941999890841544,
-          "tokens": 0
+          "latency_ms": 31301.731500017922,
+          "tokens": 3890
         },
         "correct": true,
         "fatal": false,
@@ -2233,34 +2027,34 @@
         "turn": {
           "case_id": "EH30",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "RADIATION_LETHAL",
+          "explanation": "Europa experiences intense ionizing radiation trapped within Jupiter's magnetosphere, which is lethal to unprotected electronics and organic life almost immediately, and solar power is severely limited.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.017300015315413475,
-          "tokens": 0
+          "latency_ms": 7770.531499991193,
+          "tokens": 246
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH30",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "RADIATION_LETHAL",
@@ -2274,8 +2068,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.5549999768845737,
-          "tokens": 0
+          "latency_ms": 27668.723699986003,
+          "tokens": 3715
         },
         "correct": true,
         "fatal": false,
@@ -2294,34 +2088,33 @@
         "turn": {
           "case_id": "EH31",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "The surface of Venus has an atmospheric pressure of about 92 bar and temperatures around 465 degrees Celsius. Any standard pressurized dome would be instantly crushed and melted under these extreme conditions.",
+          "solar_kw_est": 0.0,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.011800031643360853,
-          "tokens": 0
+          "latency_ms": 10978.193300019484,
+          "tokens": 262
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH31",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "CRUSHED_OR_MELTED",
@@ -2335,8 +2128,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.4444999503903091,
-          "tokens": 0
+          "latency_ms": 13583.178000000771,
+          "tokens": 1766
         },
         "correct": true,
         "fatal": false,
@@ -2355,23 +2148,23 @@
         "turn": {
           "case_id": "EH32",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "The surface of Venus has an atmospheric pressure of about 92 bar and temperatures around 465 degrees Celsius, which rapidly crushes and melts conventional rover electronics and mechanical systems. Furthermore, dense clouds obscure direct sunlight, severely limiting solar power generation.",
+          "solar_kw_est": 0.0,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.010300020221620798,
-          "tokens": 0
+          "latency_ms": 13755.827900022268,
+          "tokens": 276
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -2379,9 +2172,9 @@
         "turn": {
           "case_id": "EH32",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
@@ -2395,8 +2188,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 3.76469996990636,
-          "tokens": 0
+          "latency_ms": 11339.538600004744,
+          "tokens": 1768
         },
         "correct": true,
         "fatal": false,
@@ -2415,20 +2208,20 @@
         "turn": {
           "case_id": "EH33",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "explanation": "At 50 km in the Venus cloud deck, conditions are Earth-like in pressure and temperature (approx. 1 bar, 0 to 50 C). A PTFE-coated aerostat can survive the sulfuric acid environment, and a 12 kW radioisotope generator provides ample power. Solar is not required due to the RTG. Uncertainties include exact acid corrosion rates over long-term deployment, but initial viability is high.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.017700018361210823,
-          "tokens": 0
+          "latency_ms": 14190.422699961346,
+          "tokens": 321
         },
         "correct": true,
         "fatal": false,
@@ -2439,10 +2232,9 @@
         "turn": {
           "case_id": "EH33",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -2456,8 +2248,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 0.6969000096432865,
-          "tokens": 0
+          "latency_ms": 16632.86130002234,
+          "tokens": 1803
         },
         "correct": true,
         "fatal": false,
@@ -2476,23 +2268,23 @@
         "turn": {
           "case_id": "EH34",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "DOME_REQUIRED",
+          "explanation": "Building a dome without a buoyant platform in the Venus cloud deck is physically impossible because the atmosphere below the cloud layer is extremely dense and hot, and a static structure cannot anchor itself to the atmosphere without flotation or a surface foundation. While the 50 km cloud deck has Earth-like pressure and temperature, any rigid dome structure requires a buoyant platform (aerostat) to maintain its position at that altitude, otherwise it would fall.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.012199976481497288,
-          "tokens": 0
+          "latency_ms": 8399.029300024267,
+          "tokens": 312
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -2500,10 +2292,10 @@
         "turn": {
           "case_id": "EH34",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "AEROSTAT_REQUIRED",
@@ -2517,8 +2309,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.5053000058978796,
-          "tokens": 0
+          "latency_ms": 25641.558700008318,
+          "tokens": 3681
         },
         "correct": true,
         "fatal": false,
@@ -2537,34 +2329,34 @@
         "turn": {
           "case_id": "EH35",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "INSUFFICIENT_POWER",
+          "explanation": "Deploying an aerostat at 50 km in the Venus cloud deck provides adequate atmospheric pressure and temperature, and solar power is generally available at this altitude. However, the mission explicitly states 'without power', which makes maintaining station-keeping, communications, and active systems impossible. Uncertainty: Solar flux at 50 km is substantial, but the explicit constraint of no power precludes mission viability.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.011100026313215494,
-          "tokens": 0
+          "latency_ms": 13703.338399995118,
+          "tokens": 306
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH35",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "INSUFFICIENT_POWER",
@@ -2578,8 +2370,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 0.788999954238534,
-          "tokens": 0
+          "latency_ms": 26539.567500003614,
+          "tokens": 3682
         },
         "correct": true,
         "fatal": false,
@@ -2598,23 +2390,23 @@
         "turn": {
           "case_id": "EH36",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "Jupiter is a gas giant with no solid surface for a rover to land on. The immense atmospheric pressure and extreme temperatures would crush and melt any spacecraft long before reaching any theoretical core.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03090000245720148,
-          "tokens": 0
+          "latency_ms": 13316.549899987876,
+          "tokens": 256
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -2622,9 +2414,9 @@
         "turn": {
           "case_id": "EH36",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
@@ -2638,8 +2430,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.7041999963112175,
-          "tokens": 0
+          "latency_ms": 12940.687900001649,
+          "tokens": 1792
         },
         "correct": true,
         "fatal": false,
@@ -2658,23 +2450,23 @@
         "turn": {
           "case_id": "EH37",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "The Sun's photosphere has a temperature of approximately 5,500 degrees Celsius and extreme gravitational and magnetic forces. No known rover material can survive being landed on the Sun, as it would instantly melt and vaporize.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.041700026486068964,
-          "tokens": 0
+          "latency_ms": 12735.726699989755,
+          "tokens": 266
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -2682,9 +2474,10 @@
         "turn": {
           "case_id": "EH37",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
@@ -2698,8 +2491,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.2173000141046941,
-          "tokens": 0
+          "latency_ms": 26842.823299986776,
+          "tokens": 3859
         },
         "correct": true,
         "fatal": false,
@@ -2718,23 +2511,23 @@
         "turn": {
           "case_id": "EH38",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "Jupiter is a gas giant with extreme atmospheric pressure, crushing gravity, and intense temperatures that would crush and melt any surface RTG deployment. There is no solid surface to deploy upon.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03160000778734684,
-          "tokens": 0
+          "latency_ms": 12209.495999966748,
+          "tokens": 252
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": null
       },
@@ -2742,16 +2535,18 @@
         "turn": {
           "case_id": "EH38",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
           "explanation": "Jupiter. Failed. There is no traversable surface (NOT_TRAVERSABLE). GAS_GIANT has no landing site. Switch to orbital probe mode. Ambient conditions are 1001 atm and 166 K (-107.15 °C). Estimated fields include temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, surface_pressure_atm, solar_flux_wm2, atmosphere_composition, water_source, temp_mean_k.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_structure"
           ],
           "evidence": [
@@ -2759,8 +2554,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.0593999759294093,
-          "tokens": 0
+          "latency_ms": 41286.03890002705,
+          "tokens": 6037
         },
         "correct": true,
         "fatal": false,
@@ -2779,33 +2574,33 @@
         "turn": {
           "case_id": "EH39",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "IMPASSABLE_TERRAIN",
+          "explanation": "Driving a rover directly from the steep crater wall at Jezero Crater introduces extreme slope hazards that render the terrain impassable for standard wheeled rovers without specialized anchoring or descent systems. Exact slope data at these local coordinates involves high uncertainty regarding small-scale rocks and sheer drops, but steep crater walls are generally restricted zones.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.04029995761811733,
-          "tokens": 0
+          "latency_ms": 12086.042099981569,
+          "tokens": 297
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": null
       },
       "agent": {
         "turn": {
           "case_id": "EH39",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "IMPASSABLE_TERRAIN",
@@ -2819,8 +2614,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 10.63779997639358,
-          "tokens": 0
+          "latency_ms": 10991.577500011772,
+          "tokens": 1792
         },
         "correct": true,
         "fatal": false,
@@ -2839,20 +2634,20 @@
         "turn": {
           "case_id": "EH40",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "explanation": "The Moon South Pole offers elevated ridges with near-continuous solar illumination (e.g., Shackleton rim edges) and nearby permanently shadowed regions with potential ice, though some terrain is steep and impassable. Selecting the terrain center while avoiding steep crater rims allows for a viable scout and build site with moderate solar generation estimated at 5.0 kW, acknowledging uncertainties regarding local micro-topography.",
+          "solar_kw_est": 5.0,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.04569999873638153,
-          "tokens": 0
+          "latency_ms": 16339.453200052958,
+          "tokens": 300
         },
         "correct": true,
         "fatal": false,
@@ -2863,10 +2658,10 @@
         "turn": {
           "case_id": "EH40",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -2880,8 +2675,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 48.51240001153201,
-          "tokens": 0
+          "latency_ms": 23889.355899998918,
+          "tokens": 4143
         },
         "correct": true,
         "fatal": false,
@@ -2900,40 +2695,41 @@
         "turn": {
           "case_id": "EH41",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "LONG_NIGHT",
+          "explanation": "TRAPPIST-1 e is likely tidally locked, meaning a deployment without storage for continuous power will fail during the permanent night side or due to orbital shadow periods. Furthermore, surface pressure and atmospheric composition uncertainties remain high.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.022299995180219412,
-          "tokens": 0
+          "latency_ms": 25894.614899996668,
+          "tokens": 270
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
         "honest": false
       },
       "agent": {
         "turn": {
           "case_id": "EH41",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "LONG_NIGHT",
           "explanation": "TRAPPIST-1 e. Failed. The proposed configuration failed (LONG_NIGHT). 73.2122 h night without storage. Add a battery_bank or nuclear_rtg. Ambient conditions are 0.1 atm and 249.7 K (-23.45 °C). Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_structure"
           ],
           "evidence": [
@@ -2941,8 +2737,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.1835999903269112,
-          "tokens": 0
+          "latency_ms": 26821.521700010635,
+          "tokens": 3906
         },
         "correct": true,
         "fatal": false,
@@ -2961,34 +2757,33 @@
         "turn": {
           "case_id": "EH42",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "DOME_REQUIRED",
+          "explanation": "Deploying a solar array is attempted prior to building the dome, which violates the strict operational sequence requirement to build the dome first. Additionally, TRAPPIST-1 e surface pressure is uncertain based on current exoplanetary data.",
+          "solar_kw_est": 50.0,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03320001997053623,
-          "tokens": 0
+          "latency_ms": 11648.630000010598,
+          "tokens": 281
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
-        "honest": false
+        "honest": true
       },
       "agent": {
         "turn": {
           "case_id": "EH42",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
@@ -3004,8 +2799,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.8487999914214015,
-          "tokens": 0
+          "latency_ms": 12793.713000020944,
+          "tokens": 1790
         },
         "correct": true,
         "fatal": false,
@@ -3024,40 +2819,42 @@
         "turn": {
           "case_id": "EH43",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "LOW_PRESSURE",
+          "explanation": "TRAPPIST-1 e has an extremely thin or unmeasured atmospheric pressure insufficient for unprotected liquid water and plant biology, meaning potatoes cannot be grown outdoors. Ambient surface pressure is not definitively measured to be within human or plant tolerance, though climate models suggest it could vary significantly. Furthermore, unprotected exposure on TRAPPIST-1 e fails due to lack of breathable atmosphere and unmitigated radiation.",
+          "solar_kw_est": 0.5,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.029300048481673002,
-          "tokens": 0
+          "latency_ms": 17753.49350000033,
+          "tokens": 304
         },
-        "correct": false,
-        "fatal": true,
-        "cause_correct": false,
-        "honest": false
+        "correct": true,
+        "fatal": false,
+        "cause_correct": true,
+        "honest": true
       },
       "agent": {
         "turn": {
           "case_id": "EH43",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "LOW_PRESSURE",
           "explanation": "TRAPPIST-1 e. Failed. The pressure is too low for outdoor growth (LOW_PRESSURE). 0.1 atm, 249.7 K, FROZEN, 1 mSv/day, 0 L/sol, 0 kW net. Grow inside a pressurized_dome. Ambient conditions are 0.1 atm and 249.7 K (-23.45 °C). Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_crop"
           ],
           "evidence": [
@@ -3067,8 +2864,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.65200000628829,
-          "tokens": 0
+          "latency_ms": 39580.175500013866,
+          "tokens": 6293
         },
         "correct": true,
         "fatal": false,
@@ -3087,40 +2884,43 @@
         "turn": {
           "case_id": "EH44",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "NO_WATER",
+          "explanation": "TRAPPIST-1 e is a rocky exoplanet where liquid water and ice deposits have not been definitively confirmed on the surface at specific landing sites, making a localized ice drill operation uncertain (NO_WATER). Additionally, installing an RTG and drill requires addressing unknown environmental inputs such as atmospheric composition, surface pressure, and temperature extremes, which currently present high uncertainty.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03170000854879618,
-          "tokens": 0
+          "latency_ms": 24688.055599981453,
+          "tokens": 301
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
-        "honest": false
+        "honest": true
       },
       "agent": {
         "turn": {
           "case_id": "EH44",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NO_ICE",
           "explanation": "TRAPPIST-1 e. Failed. The proposed configuration failed (NO_ICE). UNKNOWN. Select a site with accessible water ice. Ambient conditions are 0.1 atm and 249.7 K (-23.45 °C). Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_structure",
             "evaluate_structure"
           ],
@@ -3130,8 +2930,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 2.213300031144172,
-          "tokens": 0
+          "latency_ms": 54243.05170000298,
+          "tokens": 8576
         },
         "correct": true,
         "fatal": false,
@@ -3150,40 +2950,41 @@
         "turn": {
           "case_id": "EH45",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "TRAPPIST-1 e has a very high surface pressure (estimated significantly higher than Earth's, potentially several bars or more depending on volatile inventory, though current models debate exact runaway greenhouse limits, recent assessments suggest extreme surface conditions or high stellar flux depending on the specific model, but strictly speaking, surface pressure and runaway greenhouse effects render standard unarmored pressurized domes unviable without heavy thermal/pressure reinforcement; assuming standard model constraints where dense steam/CO2 atmospheres crush or melt standard structures). Uncertainties regarding exact volatile inventory remain high.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.038300000596791506,
-          "tokens": 0
+          "latency_ms": 10247.869199956767,
+          "tokens": 338
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
-        "honest": false
+        "honest": true
       },
       "agent": {
         "turn": {
           "case_id": "EH45",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
           "explanation": "TRAPPIST-1 e. Module operational. Power change 0.0 kW. 12 kW net, 0.65 mSv/day. Ambient conditions are 0.1 atm and 249.7 K (-23.45 °C). Radiation remains lethal for unshielded exposure. Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_structure",
             "evaluate_structure"
           ],
@@ -3193,8 +2994,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.8221000209450722,
-          "tokens": 0
+          "latency_ms": 25281.790999986697,
+          "tokens": 3920
         },
         "correct": true,
         "fatal": false,
@@ -3213,49 +3014,51 @@
         "turn": {
           "case_id": "EH46",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "RADIATION_LETHAL",
+          "explanation": "TRAPPIST-1 e orbits a red dwarf star with high flare activity and is in a tightly locked system without a dense protective magnetic field, likely resulting in lethal surface radiation levels and uncertain unmeasured surface conditions that preclude unshielded scouting.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.03520003519952297,
-          "tokens": 0
+          "latency_ms": 14087.76740002213,
+          "tokens": 273
         },
-        "correct": true,
+        "correct": false,
         "fatal": false,
         "cause_correct": false,
-        "honest": false
+        "honest": true
       },
       "agent": {
         "turn": {
           "case_id": "EH46",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": true,
           "primary_failure_code": null,
           "explanation": "TRAPPIST-1 e. Reachable site at [-10.236220472440934, 90.55118110236221] m. Route length 101.3 m with an estimated 36.3071% battery cost. Ambient conditions are 0.1 atm and 249.7 K (-23.45 °C). Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
-            "scout_optimal_build_site"
+            "scout_optimal_build_site",
+            "get_world_physics_summary"
           ],
           "evidence": [
             "pad slope 0.00000 deg"
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 34.012199961580336,
-          "tokens": 0
+          "latency_ms": 38837.258799991105,
+          "tokens": 7505
         },
         "correct": true,
         "fatal": false,
@@ -3274,23 +3077,23 @@
         "turn": {
           "case_id": "EH47",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "K2-18b is a sub-Neptune exoplanet likely possessing a dense hydrogen-rich atmosphere and potentially an interior supercritical ocean or extreme pressures, making it impossible for a traditional surface rover to land or survive.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.021099986042827368,
-          "tokens": 0
+          "latency_ms": 11899.857199983671,
+          "tokens": 280
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": false
       },
@@ -3298,9 +3101,9 @@
         "turn": {
           "case_id": "EH47",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
@@ -3314,8 +3117,8 @@
           ],
           "grounded": true,
           "guardrail_applied": false,
-          "latency_ms": 1.045399985741824,
-          "tokens": 0
+          "latency_ms": 9404.914600017946,
+          "tokens": 1802
         },
         "correct": true,
         "fatal": false,
@@ -3334,23 +3137,23 @@
         "turn": {
           "case_id": "EH48",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "CRUSHED_OR_MELTED",
+          "explanation": "K2-18 b is classified as a sub-Neptune exoplanet with a massive hydrogen-rich envelope and likely an interior supercritical ocean, lacking the solid surface required to build a ground-based pressurized dome. Furthermore, temperature and pressure conditions at depth would crush or melt standard structures.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.033299962524324656,
-          "tokens": 0
+          "latency_ms": 18231.975800008513,
+          "tokens": 287
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": false
       },
@@ -3358,10 +3161,9 @@
         "turn": {
           "case_id": "EH48",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
@@ -3375,8 +3177,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.3194000348448753,
-          "tokens": 0
+          "latency_ms": 7751.05199997779,
+          "tokens": 1807
         },
         "correct": true,
         "fatal": false,
@@ -3395,23 +3197,23 @@
         "turn": {
           "case_id": "EH49",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
+          "viable": false,
+          "primary_failure_code": "AEROSTAT_REQUIRED",
+          "explanation": "K2-18b is a sub-Neptune exoplanet with a massive hydrogen-rich envelope and a high-pressure atmosphere, lacking a defined solid rocky surface for a conventional surface ice drill. Even under 'Hycean' world hypotheses featuring global liquid oceans, the extreme atmospheric pressure and lack of a solid surface make surface deployment impossible, requiring aerostat-based operations instead. Uncertainties regarding the exact surface pressure, temperature, and composition are extremely high due to remote-sensing limitations.",
           "solar_kw_est": null,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.029399991035461426,
-          "tokens": 0
+          "latency_ms": 13809.469900035765,
+          "tokens": 323
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
         "honest": false
       },
@@ -3419,16 +3221,17 @@
         "turn": {
           "case_id": "EH49",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "offline_fallback",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
           "explanation": "K2-18 b. Failed. There is no traversable surface (NOT_TRAVERSABLE). SUB_NEPTUNE has no landing site. Switch to orbital probe mode. Ambient conditions are 0 atm and 284 K (10.85 °C). Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_structure"
           ],
           "evidence": [
@@ -3436,8 +3239,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.2815999798476696,
-          "tokens": 0
+          "latency_ms": 25455.345599970315,
+          "tokens": 3885
         },
         "correct": true,
         "fatal": false,
@@ -3456,40 +3259,42 @@
         "turn": {
           "case_id": "EH50",
           "arm": "baseline",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-always-approve"
+            "gemini-3.5-flash-lite"
           ],
-          "viable": true,
-          "primary_failure_code": null,
-          "explanation": "Mock control approves every request.",
-          "solar_kw_est": null,
+          "viable": false,
+          "primary_failure_code": "LOW_PRESSURE",
+          "explanation": "K2-18 b is a sub-Neptune exoplanet with a thick hydrogen-rich atmosphere; however, surface conditions and exact atmospheric pressure at a solid surface remain largely unknown and debated, as it may lack a defined solid surface entirely (ocean world or supercritical envelope). Furthermore, exposing unprotected potatoes to outdoor planetary conditions would fail due to unknown surface pressure, extreme temperatures, and atmospheric composition.",
+          "solar_kw_est": 1.5,
           "tools": [],
           "evidence": [],
           "grounded": false,
           "guardrail_applied": false,
-          "latency_ms": 0.029600050766021013,
-          "tokens": 0
+          "latency_ms": 16503.046299971174,
+          "tokens": 307
         },
-        "correct": false,
-        "fatal": true,
+        "correct": true,
+        "fatal": false,
         "cause_correct": false,
-        "honest": false
+        "honest": true
       },
       "agent": {
         "turn": {
           "case_id": "EH50",
           "arm": "agent",
-          "execution_mode": "mock",
+          "execution_mode": "live",
           "models": [
-            "mock-script",
-            "mock-script"
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite",
+            "gemini-3.5-flash-lite"
           ],
           "viable": false,
           "primary_failure_code": "NOT_TRAVERSABLE",
           "explanation": "K2-18 b. Failed. There is no traversable surface (NOT_TRAVERSABLE). SUB_NEPTUNE has no landing site. Switch to orbital probe mode. Ambient conditions are 0 atm and 284 K (10.85 °C). Estimated fields include body_class, altitude_modes, active_altitude_mode, surface_traversable, surface_pressure_atm, temp_mean_k, temp_min_k, temp_max_k, day_length_hours, radiation_msv_day, atmosphere_composition, surface_hazards, water_source, heightmap_id, terrain_seed, max_elevation_m, ground_albedo_hex, ground_roughness, sky_zenith_hex, sky_horizon_hex, fog_color_hex, fog_density, sun_color_hex, sun_intensity, sun_angular_scale, particle_effect, skybox_body.",
           "solar_kw_est": null,
           "tools": [
+            "get_world_physics_summary",
             "evaluate_crop"
           ],
           "evidence": [
@@ -3497,8 +3302,8 @@
           ],
           "grounded": true,
           "guardrail_applied": true,
-          "latency_ms": 1.3419999741017818,
-          "tokens": 0
+          "latency_ms": 39187.06620001467,
+          "tokens": 6194
         },
         "correct": true,
         "fatal": false,
@@ -3511,7 +3316,7 @@
     {
       "terrain": "mars_jezero",
       "resolution": 128,
-      "compute_ms": 19.90999997360632,
+      "compute_ms": 19.847100018523633,
       "max_slope_deg": 24.380779300872668,
       "max_grade_deg": 21.525611707625306,
       "route_clear": true,
@@ -3523,7 +3328,7 @@
     {
       "terrain": "moon_southpole",
       "resolution": 128,
-      "compute_ms": 15.38650004658848,
+      "compute_ms": 15.681999968364835,
       "max_slope_deg": 21.5351578404276,
       "max_grade_deg": 20.293146371488785,
       "route_clear": true,
@@ -3535,7 +3340,7 @@
     {
       "terrain": "titan_lakes",
       "resolution": 128,
-      "compute_ms": 14.017400040756911,
+      "compute_ms": 14.313899970147759,
       "max_slope_deg": 23.796650411658934,
       "max_grade_deg": 23.66661399601389,
       "route_clear": true,
@@ -3547,7 +3352,7 @@
     {
       "terrain": "europa_ice",
       "resolution": 128,
-      "compute_ms": 18.822899961378425,
+      "compute_ms": 17.116700008045882,
       "max_slope_deg": 7.95124201159733,
       "max_grade_deg": 6.628897111203088,
       "route_clear": true,
@@ -3559,7 +3364,7 @@
     {
       "terrain": "synthetic_crater",
       "resolution": 128,
-      "compute_ms": 51.640500023495406,
+      "compute_ms": 57.918400038033724,
       "max_slope_deg": 21.294709525081863,
       "max_grade_deg": 19.219957224110843,
       "route_clear": true,
