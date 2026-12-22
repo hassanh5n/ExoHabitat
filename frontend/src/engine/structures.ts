@@ -3,6 +3,7 @@ import { CreateIcoSphere } from '@babylonjs/core/Meshes/Builders/icoSphereBuilde
 import { PointLight } from '@babylonjs/core/Lights/pointLight'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector'
 import type { Scene } from '@babylonjs/core/scene'
+import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator'
 import { crops, useMissionStore, type Placement } from '@/store/useMissionStore'
 import { material, part, pivot, rgb, strut } from './parts'
 import { clamp, type Grid } from './grid'
@@ -176,7 +177,7 @@ function prefab(scene: Scene, { item, visual }: Placement) {
   }
 }
 
-export function structures(scene: Scene, grid: Grid | null, deck: boolean) {
+export function structures(scene: Scene, grid: Grid | null, deck: boolean, shadows?: ShadowGenerator) {
   const models = new Map<Placement, ReturnType<typeof prefab> & { start: number }>()
   const platform = deck
     ? prefab(scene, { item: 'aerostat_platform', position: [0, 0], visual: 'OPERATIONAL' })
@@ -196,13 +197,18 @@ export function structures(scene: Scene, grid: Grid | null, deck: boolean) {
         return
       }
       const model = prefab(scene, p)
+      for (const mesh of model.root.getChildMeshes()) {
+        if (mesh.material?.alpha === 1 && !mesh.material.wireframe) shadows?.addShadowCaster(mesh)
+      }
       const [x, z] = p.position
       const prior = list.slice(0, index)
       const slot = prior.filter(
         (other) => Math.hypot(other.position[0] - x, other.position[1] - z) < 3,
       ).length
-      const a = slot * 2.4,
-        r = slot ? 6 * Math.sqrt(slot) : 0
+      // Reserve the center of a surveyed pad for the arriving rover.
+      const surveyed = state.plan && state.plan.best_site[0] === x && state.plan.best_site[1] === z
+      const a = surveyed ? (slot - 1) * 1.26 : slot * 2.4,
+        r = surveyed ? 6 + 5 * Math.floor(slot / 5) : slot ? 6 * Math.sqrt(slot) : 0
       const u = clamp(x + Math.sin(a) * r),
         v = clamp(z + Math.cos(a) * r)
       const shelter = prior.findLast((other) => other.item === 'pressurized_dome')

@@ -1,0 +1,9 @@
+Mars 2020 Perseverance Rover
+Source and model credit: NASA / Jet Propulsion Laboratory
+https://science.nasa.gov/3d-resources/mars-2020-perseverance-rover/
+
+ExoHabitat adaptation: split the wheel geometry into six local axle pivots,
+removed animation tracks, simplified lens and metal materials, retained WebP
+textures and quantized geometry for offline loading without a Draco runtime.
+The rover represents the simulation vehicle. Its performance and operations
+on other worlds are simulated and do not represent NASA mission capabilities.

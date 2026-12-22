@@ -1,10 +1,12 @@
 """Bounded OpenAI-compatible tool loop. A provider outage never replays a mutation."""
 import asyncio
+from collections.abc import Callable
 import random
 import re
 
 import httpx
 from openai import APIStatusError, AsyncOpenAI, OpenAIError
+from pydantic import ValidationError
 
 from ..config import Settings
 from ..schemas.mission import ActionRequest, AgentResponse, CropOutcome, MissionState, StructureOutcome
@@ -15,10 +17,12 @@ from .tools import DEFINITIONS, TOOLS, Context, Deployment, MissionTools, Planti
 
 
 def checked_args(name: str, arguments: str, pending: list[tuple[str, Context]],
-                 bound: bool, prompt: str) -> Context:
+                 bound: bool, prompt: str, diagnostic: Callable[..., None] | None = None) -> Context:
     """Bind explicit player actions while allowing additional read-only lookups."""
     schema, _ = TOOLS[name]
     args = schema.model_validate_json(arguments)
+    if diagnostic:
+        diagnostic("arguments", supplied=args.model_dump(exclude_none=True))
     if not isinstance(args, (Deployment, Planting, Scouting)):
         return args
     if not bound:
@@ -45,9 +49,28 @@ def checked_args(name: str, arguments: str, pending: list[tuple[str, Context]],
     return args
 
 
+def _error_details(error: Exception, stage: str) -> dict:
+    """No raw provider messages, response bodies, headers or validation inputs."""
+    details = {"exception": type(error).__name__}
+    if error.__cause__:
+        details["cause"] = type(error.__cause__).__name__
+    if isinstance(error, APIStatusError):
+        details["status"] = error.status_code
+        details["code"] = error.code
+        details["param"] = error.param
+    elif isinstance(error, ValidationError):
+        details["validation"] = [{"field": e["loc"], "type": e["type"]}
+                                 for e in error.errors(include_input=False)]
+    elif stage in ("validate", "execute") and type(error) is ValueError:
+        details["detail"] = str(error)
+    return details
+
+
 class Agent:
     def __init__(self, settings: Settings, client: AsyncOpenAI | None, *,
-                 completion_timeout_s: float | None = 3.5):
+                 completion_timeout_s: float | None = 3.5,
+                 diagnostic: Callable[..., None] | None = None):
+        self.diagnostic = diagnostic
         self.completion_timeout_s = completion_timeout_s
         self.settings = settings
         self.client = client
@@ -57,7 +80,12 @@ class Agent:
             response = await self.client.chat.completions.create(
                 model=model, messages=messages, tools=DEFINITIONS, temperature=0.1,
                 tool_choice="auto")
-        return response.choices[0].message
+        choice = response.choices[0]
+        if self.diagnostic:
+            self.diagnostic("completion", model=model, finish_reason=getattr(choice, "finish_reason", None),
+                            refusal=bool(getattr(choice.message, "refusal", None)),
+                            has_text=bool(getattr(choice.message, "content", None)))
+        return choice.message
 
     async def run(self, world: WorldConfig, state: MissionState,
                   request: ActionRequest, *, cached_plan: list | None = None) -> AgentResponse:
@@ -79,7 +107,13 @@ class Agent:
         retried = False
         bound = any(isinstance(args, (Deployment, Planting, Scouting)) for _, args in pending)
         failure = False
-        for _ in range(4 if use_model else 0):
+        log = self.diagnostic
+        reason = "round_limit" if use_model else "provider_bypassed"
+        for index in range(4 if use_model else 0):
+            stage = "provider"
+            if log:
+                log("round", round=index + 1, model=model, pending=[(n, a.model_dump(exclude_none=True))
+                                                                      for n, a in pending])
             try:
                 try:
                     message = await self._completion(model, messages)
@@ -87,22 +121,37 @@ class Agent:
                     if retried or error.status_code not in (404, 429, 503):
                         raise
                     retried = True
+                    if log:
+                        log("provider_retry", model=model, **_error_details(error, stage))
                     if error.status_code == 429:
                         await asyncio.sleep(1.5 + random.uniform(0, .25))
                     model = self.settings.llm_fallback_model
                     message = await self._completion(model, messages)
+                stage = "response"
                 calls = message.tool_calls or []
+                if log:
+                    log("response", call_count=len(calls))
                 if not calls or failure:
                     if tools.trace and (failure or not bound or not pending):
                         return render(tools, fallback=False)
+                    reason = "no_tool_calls" if not tools.trace else "incomplete_plan"
                     break
                 if len(calls) > 8:
+                    reason = "tool_call_limit"
                     break
                 messages.append(message.model_dump(exclude_none=True))
                 for call in calls:
+                    stage = "validate"
                     name = call.function.name
-                    args = checked_args(name, call.function.arguments, pending, bound, prompt)
+                    if log:
+                        log("tool", name=name)
+                    args = checked_args(name, call.function.arguments, pending, bound, prompt, log)
+                    stage = "execute"
+                    if log:
+                        log("validated", arguments=args.model_dump(exclude_none=True),
+                            inventory=tools.state.structures)
                     trace = await tools.execute(name, args)
+                    stage = "tool_result"
                     if pending and pending[0][0] == name:
                         pending.pop(0)
                     messages.append({"role": "tool", "tool_call_id": call.id,
@@ -113,12 +162,19 @@ class Agent:
                             return render(tools, fallback=False)
                         break
             except (OpenAIError, httpx.HTTPError, OSError, TimeoutError, ValueError,
-                    AttributeError, IndexError, KeyError, TypeError):
+                    AttributeError, IndexError, KeyError, TypeError) as error:
+                reason = stage + "_error"
+                if log:
+                    log("error", stage=stage, model=model, **_error_details(error, stage))
                 break
         else:
             if tools.trace and (failure or not pending):
                 return render(tools, fallback=False)
 
+        if log:
+            log("fallback", reason=reason, completed=[c.name for c in tools.trace],
+                remaining=[(n, a.model_dump(exclude_none=True)) for n, a in pending],
+                failed_outcome=failure)
         if not failure and (bound or not tools.trace):
             for name, args in pending:
                 try:

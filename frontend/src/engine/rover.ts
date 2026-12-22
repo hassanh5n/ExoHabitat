@@ -1,4 +1,9 @@
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode'
+import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents'
+import { LoadAssetContainerAsync } from '@babylonjs/core/Loading/sceneLoader'
+import '@babylonjs/loaders/glTF/2.0/glTFLoader'
+import '@babylonjs/loaders/glTF/2.0/Extensions/KHR_mesh_quantization'
+import '@babylonjs/loaders/glTF/2.0/Extensions/EXT_texture_webp'
 import { Mesh } from '@babylonjs/core/Meshes/mesh'
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData'
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial'
@@ -15,7 +20,7 @@ import { clamp, type Grid } from './grid'
 const angle = (n: number) => Math.atan2(Math.sin(n), Math.cos(n))
 
 // Local +Z is forward. The suspension origin is the center wheel contact plane.
-function chassis(scene: Scene) {
+function fallback(scene: Scene) {
   const root = new TransformNode('rover', scene)
   const shell = material(scene, 'ceramic', '#F1F0E1', 0.15, 0.42)
   const rubber = material(scene, 'tread', '#171C23', 0.05, 0.86)
@@ -69,7 +74,7 @@ function chassis(scene: Scene) {
       const tire = Mesh.MergeMeshes(tread)!
       tire.setParent(wheel)
       tire.receiveShadows = true
-      wheels.push({ axle, wheel, link, x, z })
+      wheels.push({ axle, wheel, link, x, z, radius: 0.36, rest: 0.355 })
     }
   }
   const mast = pivot(root, 'mast', [0.36, 1.05, 0.61])
@@ -88,6 +93,32 @@ function chassis(scene: Scene) {
   strut(root, black, [-0.61, 1.04, -0.88], [-0.61, 1.92, -0.88], 0.024)
   part(root, tail, [-0.61, 1.93, -0.88], [0.05, 0.075, 0.05], 'ball')
   return { root, wheels, head }
+}
+
+// The local NASA/JPL model has one pivot per wheel. Babylon converts glTF
+// into our left-handed frame by reflecting X, so forward is still +Z.
+export async function chassis(scene: Scene) {
+  try {
+    const model = await LoadAssetContainerAsync('/perseverance.glb', scene)
+    if (scene.isDisposed) return null
+    const wheels = model.transformNodes.filter(node => node.name.startsWith('axle_')).map(axle => ({
+      axle, wheel: axle, x: -axle.position.x, z: axle.position.z - 0.035,
+      rest: axle.position.y, radius: 0.263, link: null,
+    }))
+    if (wheels.length !== 6) {
+      model.dispose()
+      throw new Error('Missing suspension pivots')
+    }
+    model.addAllToScene()
+    const root = new TransformNode('Perseverance', scene)
+    model.meshes[0].parent = root
+    for (const mesh of model.meshes) mesh.receiveShadows = true
+    return { root, wheels, head: null }
+  } catch (error) {
+    if (scene.isDisposed) return null
+    console.warn('Using procedural rover', error)
+    return fallback(scene)
+  }
 }
 
 // Broad contact occlusion under the chassis supplements the low-angle sun map.
@@ -126,8 +157,9 @@ function contactShadow(scene: Scene, grid: Grid) {
   }
 }
 
-export function rover(scene: Scene, camera: ArcRotateCamera, data: Grid, gravity: number) {
-  const { root, wheels, head } = chassis(scene)
+export function rover(scene: Scene, camera: ArcRotateCamera, data: Grid, gravity: number,
+  model: NonNullable<Awaited<ReturnType<typeof chassis>>>) {
+  const { root, wheels, head } = model
   const contact = contactShadow(scene, data)
   const hub = new TransformNode('Havok traction body', scene)
   hub.position.y = data.height(0, 0) + 0.38
@@ -167,6 +199,16 @@ export function rover(scene: Scene, camera: ArcRotateCamera, data: Grid, gravity
   const position = hub.position
   const target = new Vector3(0, position.y + 0.53, 0)
   camera.setTarget(target, false, true, true)
+  let framing = false
+  const unsubscribe = store.subscribe((state, prev) => {
+    if (state.deployed.length > prev.deployed.length && state.plan &&
+        state.rover.waypoint === state.plan.path_waypoints.length) {
+      framing = true
+    }
+  })
+  scene.onDisposeObservable.add(unsubscribe)
+  scene.onPointerObservable.add(() => { framing = false },
+    PointerEventTypes.POINTERDOWN | PointerEventTypes.POINTERWHEEL)
   scene.onBeforePhysicsObservable.add(() => {
     const dt = Math.min(0.08, scene.getEngine().getDeltaTime() / 1000)
     const { x, y, z } = position
@@ -227,15 +269,23 @@ export function rover(scene: Scene, camera: ArcRotateCamera, data: Grid, gravity
     root.position.set(x, y - 0.36, z)
     contact(x, z)
     root.rotation.set(pitch, yaw, roll)
-    head.rotation.y = 0.27 * Math.sin(time * 0.66)
-    for (const { axle, wheel, link, x: a, z: b } of wheels) {
+    if (head) head.rotation.y = 0.27 * Math.sin(time * 0.66)
+    for (const { axle, wheel, link, radius, rest, x: a, z: b } of wheels) {
       const offset = sample(a, b) - root.position.y + pitch * b - roll * a
-      axle.position.y = 0.355 + Math.max(-0.23, Math.min(0.24, offset))
-      link.position.y = (axle.position.y + 0.81) / 2
-      wheel.rotation.x += (speed * dt) / 0.36
+      const travel = link ? 0.23 : 0.11
+      axle.position.y = rest + Math.max(-travel, Math.min(travel, offset))
+      if (link) link.position.y = (axle.position.y + 0.81) / 2
+      wheel.rotation.x += (speed * dt) / radius
     }
-    target.set(x, root.position.y + 0.91, z)
-    if (store.getState().camera === 'follow') {
+    target.set(x, root.position.y + 1.12, z)
+    if (framing && store.getState().camera === 'orbit') {
+      const ease = 1 - Math.exp(-dt * 4)
+      camera.alpha += angle(-1.36 - camera.alpha) * ease
+      camera.beta += (0.94 - camera.beta) * ease
+      camera.radius += (16 - camera.radius) * ease
+      if (Math.abs(camera.radius - 16) < .05) framing = false
+    } else if (store.getState().camera === 'follow') {
+      framing = false
       camera.alpha += angle(-Math.PI / 2 - yaw - camera.alpha) * (1 - Math.exp(-dt * 4))
       camera.beta += (1.16 - camera.beta) * (1 - Math.exp(-dt * 3))
     }

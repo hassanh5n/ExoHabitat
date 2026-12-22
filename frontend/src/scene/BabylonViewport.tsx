@@ -15,14 +15,18 @@ export default function BabylonViewport() {
       .then(({ PlanetSceneManager }) => {
         if (cancelled) return
         const manager = new PlanetSceneManager(canvas)
+        const report = (message: string) => {
+          setStatus(message)
+          useMissionStore.setState({ sceneReady: !message })
+        }
         const unsubscribe = useMissionStore.subscribe(({ world }, previous) => {
-          if (world !== previous.world) void manager.show(world, setStatus)
+          if (world !== previous.world) void manager.show(world, report)
         })
         cleanup = () => {
           unsubscribe()
           manager.dispose()
         }
-        void manager.show(useMissionStore.getState().world, setStatus)
+        void manager.show(useMissionStore.getState().world, report)
       })
       .catch((error) => {
         if (!cancelled) setStatus(String(error))

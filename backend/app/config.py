@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     llm_api_key: SecretStr = SecretStr("")
     llm_model: str = "gemini-3.8-flash"
     llm_fallback_model: str = "gemini-3.5-flash-lite"
+    eval_ipv4_only: bool = False
     sqlite_path: str | None = None
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,https://exohabitat.vercel.app"
 

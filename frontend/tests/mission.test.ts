@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import { api, ApiError } from '@/lib/api'
 import { env } from '@/lib/env'
 import { worlds } from '@/lib/worlds'
+import { missionGuide } from '@/lib/missionGuide'
 import { useMissionStore as store } from '@/store/useMissionStore'
-import type { ScoutPlan } from '@/types/contracts'
+import type { MissionState, ScoutPlan } from '@/types/contracts'
 
 const realFetch = globalThis.fetch
 const plan: ScoutPlan = {
@@ -37,6 +38,34 @@ test('API path, encoded search and structured error', async () => {
       e.code === 'TAP_UNAVAILABLE' &&
       e.message === 'Try a curated world',
   )
+})
+
+test('guide waits for arrival and backend-confirmed inventory, including lunar shielding', () => {
+  const state: MissionState = {
+    session_id: 'guide', world_id: 'mars', altitude_mode: 'SURFACE', rover_pos: [0, 0],
+    structures: [], crops: [],
+    resources: {
+      net_power_kw: 0, thermal_load_kw: 0, water_l_sol: 0, o2_balance: 'NONE',
+      radiation_msv_day: 0.67, viability_score: 0, bottlenecks: [], habitat_stable: false,
+      growing_crops: [],
+    },
+  }
+  const arrived = () => missionGuide(state.world_id, plan, plan.path_waypoints.length, state)
+  assert.equal(missionGuide('mars', null, 0, null).action.label, 'Scout site')
+  assert.equal(missionGuide('mars', plan, 1, null).action.item, undefined)
+  assert.equal(arrived().action.item, 'nuclear_rtg')
+  state.structures.push('nuclear_rtg', 'ice_drill')
+  assert.equal(arrived().action.item, 'pressurized_dome')
+  state.structures.push('pressurized_dome')
+  assert.equal(arrived().action.item, 'hydroponic_bay')
+  state.world_id = 'moon'
+  assert.equal(arrived().action.item, 'regolith_scrubber')
+  state.structures.push('regolith_scrubber', 'hydroponic_bay')
+  state.crops.push('dwarf_potato')
+  assert.equal(arrived().action.item, 'dwarf_potato')
+  state.resources.growing_crops.push('dwarf_potato')
+  assert.equal(arrived().index, arrived().total)
+  assert.equal(missionGuide('europa', plan, 2, null).action.item, undefined)
 })
 
 test('rover telemetry supplies scout origin, route pauses and world changes reset it', async () => {

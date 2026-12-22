@@ -15,7 +15,7 @@ import { viewFor, worldKey } from '@/lib/worlds'
 import { loadGrid } from './grid'
 import { atmosphere, sunlight } from './sky'
 import { terrain, venusRelief } from './terrain'
-import { rover } from './rover'
+import { chassis, rover } from './rover'
 import { structures } from './structures'
 import { particles, route } from './effects'
 
@@ -73,9 +73,9 @@ export class PlanetSceneManager {
         throw new Error('Havok initialization failed')
       const camera = new ArcRotateCamera(
         'survey camera',
-        orbit ? 0.98 : -2.36,
-        orbit ? 1.36 : deck ? 1.31 : 1.45,
-        orbit ? 19 : deck ? 21 : drive ? 6.85 : 11,
+        orbit ? 0.98 : drive && v.skybox_body === 'NONE' ? 1.04 : -2.36,
+        orbit ? 1.36 : deck ? 1.31 : 1.48,
+        orbit ? 19 : deck ? 21 : drive ? 7.65 : 11,
         new Vector3(0, deck ? 3 : (grid?.height(0, 0) ?? 0) + 1, 0),
         scene,
       )
@@ -90,28 +90,41 @@ export class PlanetSceneManager {
       camera.minZ = 0.08
       camera.maxZ = 650
       camera.fov = 0.88
+      // Leave room for the wheels on portrait displays without changing orbit controls.
+      const frame = () => {
+        const aspect = engine.getAspectRatio(camera)
+        camera.fov = Math.max(0.88, 2 * Math.atan(0.32 / aspect))
+      }
+      frame()
+      const resize = engine.onResizeObservable.add(frame)
+      scene.onDisposeObservable.add(() => resize.remove())
       const sky = atmosphere(scene, world, orbit, deck)
-      if (grid) terrain(scene, world, grid, drive)
-      const rig = drive && grid ? rover(scene, camera, grid, g) : null
+      const rocks = grid && terrain(scene, world, grid, drive)
+      const model = drive ? await chassis(scene) : null
+      if (signal.aborted) return
+      const rig = model && grid ? rover(scene, camera, grid, g, model) : null
       const ribbon = drive && grid ? route(scene, grid) : null
       const dust =
         rig && v.particle_effect !== 'NONE' ? particles(rig.root, false, v.fog_color_hex) : null
-      const build = orbit ? null : structures(scene, grid, deck)
       if (!orbit) {
         const glow = new GlowLayer('lamps', scene, { mainTextureRatio: 0.35, blurKernelSize: 24 })
         glow.intensity = 0.42
       }
+      let shadows: ShadowGenerator | undefined
       if (rig) {
         sky.sun.shadowFrustumSize = 19
         sky.sun.shadowMinZ = 1
         sky.sun.shadowMaxZ = 65
-        const shadows = new ShadowGenerator(1024, sky.sun)
+        shadows = new ShadowGenerator(1024, sky.sun)
         shadows.usePercentageCloserFiltering = true
         shadows.bias = 0.00036
         shadows.normalBias = 0.012
+        if (rocks) shadows.addShadowCaster(rocks)
         for (const mesh of rig.root.getChildMeshes())
-          if (mesh.name !== 'mote' && mesh.name !== 'particle') shadows.addShadowCaster(mesh)
+          if (mesh.getTotalVertices() && mesh.name !== 'mote' && mesh.name !== 'particle')
+            shadows.addShadowCaster(mesh, false)
       }
+      const build = orbit ? null : structures(scene, grid, deck, shadows)
       let time = 0,
         ready = false
       engine.runRenderLoop(() => {

@@ -8,18 +8,36 @@ backend\.venv\Scripts\python.exe -m backend.evals.run_eval --mode live --limit 2
 backend\.venv\Scripts\python.exe -m backend.evals.run_eval --mode live --concurrency 1 --delay 13
 ```
 
-Live mode uses Phase 3 Settings. Set LLM_API_KEY in the root .env or environment.
+Live mode uses Phase 3 Settings. Set LLM_API_KEY in backend/.env or the environment.
 Set LLM_MODEL and LLM_FALLBACK_MODEL to model IDs available to your Gemini account.
 LLM_BASE_URL defaults to the Google OpenAI-compatible endpoint. The same primary
 model starts both arms. Each turn records the model IDs used, including Phase 3
 secondary model attempts. Mock mode makes no external calls.
 
+## Diagnose individual agent turns
+
+```powershell
+backend\.venv\Scripts\python.exe -m backend.evals.run_eval --mode live --diagnose-agent EH10 EH11 EH12 EH14 --delay 15
+```
+
+This runs each named agent once, serially, even if it has an existing result.
+It skips baselines, checkpoint recovery, grading and report publication. Each
+invocation prints the path to a new diagnostic-live-*.jsonl under --output-dir
+(default backend/evals). Read the events before each fallback for provider
+status, finish reason, requested tools, validated arguments, inventory and
+remaining steps. A result with execution_mode live means the failure did not
+reproduce. Use --mode mock for a quota-free wiring check. Ordinary benchmark
+fingerprints still include the agent and evaluator source.
+
 ## Running on a quota
 
 The default global interval is 13 seconds between provider requests, including
 follow-ups. A turn can use multiple requests. The shared rate limiter backs off
-on 429 for 1, 2 and 4 seconds or longer for a numeric Retry-After. The SDK has a
-30-second timeout per request. The normal interactive agent timeout stays at 3.5 seconds.
+on 429, 502, 503 and 504 for 1, 2 and 4 seconds or longer for a numeric Retry-After.
+The SDK allows 10 seconds to connect and 60 seconds per read. If IPv6 connections
+stall, set EVAL_IPV4_ONLY=true in backend/.env to use a direct IPv4 transport
+with two connection retries. Leave it unset for environments requiring a proxy.
+The normal interactive agent timeout stays at 3.5 seconds.
 
 Each completed arm is flushed to a mode-specific JSONL checkpoint. Repeat the same
 command to resume, or increase --limit after a smoke test. Use --retry-fallback

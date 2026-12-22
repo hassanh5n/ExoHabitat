@@ -41,6 +41,7 @@ export interface Rover {
   waypoint: number
 }
 interface State {
+  sceneReady: boolean
   world: WorldConfig
   mission: MissionState | null
   deployed: Placement[]
@@ -62,6 +63,7 @@ interface State {
 
 function initial(world: WorldConfig) {
   return {
+    sceneReady: false,
     world,
     mission: null,
     deployed: [],
@@ -92,7 +94,9 @@ export const useMissionStore = create<State>((set, get) => {
       if (!signal.aborted)
         set({
           pending: null,
-          error: error instanceof TypeError ? 'Cannot reach FastAPI at ' + env.apiUrl : String(error),
+          error: error instanceof TypeError
+            ? 'Mission controls offline. Start the backend at ' + env.apiUrl + ' and retry.'
+            : error instanceof Error ? error.message : String(error),
         })
     }
   }
@@ -153,9 +157,11 @@ export const useMissionStore = create<State>((set, get) => {
           state.structures.length + state.crops.length
         return {
           mission: reply.state,
+          ...(accepted && plan && rover.waypoint === plan.path_waypoints.length
+            ? { camera: 'orbit' as const } : {}),
           failed: accepted ? null : placement,
           deployed: accepted ? [...deployed, placement] : deployed,
-          notice: [outcome.visual_state.replaceAll('_', ' '), outcome.required_fixes[0]]
+          notice: [outcome.visual_state.replaceAll('_', ' '), outcome.required_fixes[0]?.replaceAll('_', ' ')]
             .filter(Boolean)
             .join(' · '),
         }
